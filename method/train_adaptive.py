@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="checkpoints/adaptive_visual_search.pt")
     p.add_argument("--predictions", default="checkpoints/adaptive_predictions.json")
-    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--epochs", type=int, default=150)
     p.add_argument("--train-samples", type=int, default=50000)
     p.add_argument("--val-samples", type=int, default=5000)
     p.add_argument("--batch-size", type=int, default=128)
@@ -36,6 +36,10 @@ def parse_args() -> argparse.Namespace:
 def make_loader(split: str, length: int, cfg: SearchConfig, batch_size: int, shuffle: bool) -> DataLoader:
     ds = VisualSearchDataset(split=split, length=length, config=cfg)
     return DataLoader(ds, batch_size=batch_size, shuffle=shuffle, num_workers=2, collate_fn=collate_search, pin_memory=True)
+
+
+def clone_state_dict(model: AdaptiveSearchNet) -> dict[str, torch.Tensor]:
+    return {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
 
 
 def selected_target_reward(cells: list[torch.Tensor], digit_cells: torch.Tensor, target_mask: torch.Tensor) -> list[torch.Tensor]:
@@ -90,6 +94,11 @@ def train() -> None:
         glance_size=args.glance_size,
     ).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+
+    best_state = clone_state_dict(model)
+    best_metrics: dict[str, object] | None = None
+    best_epoch = 0
+    best_success = -1.0
 
     for epoch in range(args.epochs):
         model.train()
@@ -146,6 +155,11 @@ def train() -> None:
             totals["success"] += success
             totals["count"] += image.shape[0]
         val_metrics = evaluate_model(model, val_loader, device, args)
+        if val_metrics["val_success_rate"] > best_success:
+            best_success = val_metrics["val_success_rate"]
+            best_epoch = epoch + 1
+            best_metrics = val_metrics
+            best_state = clone_state_dict(model)
         print(
             json.dumps({
                 "epoch": epoch + 1,
@@ -157,7 +171,9 @@ def train() -> None:
         )
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"model": model.state_dict(), "args": vars(args)}, args.output)
+    model.load_state_dict(best_state)
+    model.to(device)
+    torch.save({"model": best_state, "args": vars(args), "best_epoch": best_epoch, "best_metrics": best_metrics}, args.output)
     write_predictions(model, val_loader, device, args)
 
 

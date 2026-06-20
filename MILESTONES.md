@@ -31,6 +31,10 @@
 - AdaptiveNN-style search now exceeds the RAM/DRAM reference baselines on all four visual-search target counts while observing 0.113 of image pixels: 0.895, 0.817, 0.722, and 0.475 success for 1, 2, 3, and 5 requested digits.
 - Validation curves were still improving, especially for the 5-target case, so the next run scales the same method to 100 epochs.
 
+### [2026-06-20 09:15] - core_claim_plus
+- 100-epoch follow-up completed successfully and improved every target-count setting: 0.961, 0.919, 0.862, and 0.691 success for 1, 2, 3, and 5 requested digits at 0.113 pixel fraction.
+- Added best-validation checkpoint tracking before extending the same reproduction to 150 epochs.
+
 ## Stop Justification
 
 Not stopped.

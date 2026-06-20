@@ -11,18 +11,18 @@ The empty/template workspace has been replaced with a scaled reproduction of the
 
 ## Results
 
-The corrected remaining-target policy job completed end-to-end and supports `core_claim_plus` on the scaled visual-search benchmark. With 50k generated training scenes, 5k validation scenes, and 50 epochs, the AdaptiveNN-style method reached:
+The corrected remaining-target policy job completed end-to-end and supports `core_claim_plus` on the scaled visual-search benchmark. With 50k generated training scenes, 5k validation scenes, and 100 epochs, the AdaptiveNN-style method reached:
 
-- 1 requested digit: 0.895 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
-- 2 requested digits: 0.817 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
-- 3 requested digits: 0.722 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
-- 5 requested digits: 0.475 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
+- 1 requested digit: 0.961 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
+- 2 requested digits: 0.919 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
+- 3 requested digits: 0.862 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
+- 5 requested digits: 0.691 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
 
 The reproduced method is below the paper's full-scale AdaptiveNN numbers, especially for 5-target search, but it beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint.
 
 ## Remaining
 
-- Run the 100-epoch follow-up to see whether the still-rising validation curve closes more of the 5-target gap.
+- Run the 150-epoch follow-up with best-validation checkpoint tracking to see whether the still-rising 5-target curve closes more of the paper gap.
 - Optionally add the passive CNN baseline artifact once the adaptive method is finalized.
 - Reproduce secondary paper tasks beyond visual search if budget allows.
 
@@ -40,8 +40,10 @@ The first successful spatial-policy run exposed an error in the policy target lo
 
 The corrected remaining-target policy objective produced stable losses and strong multi-target learning. The 50-epoch run reached 0.728 overall validation success and all four target-count settings exceeded the RAM/DRAM paper baselines.
 
+The 100-epoch run reached 0.858 overall validation success. The 1-target result now slightly exceeds the paper's AdaptiveNN number, while 2-target and 3-target search are close to the reported values. The 5-target setting remains the largest gap, but it improved from 0.475 to 0.691.
+
 ## Deviations from Paper
 
-- The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction currently uses 50k training scenes, 5k validation scenes, batch size 128, and scales the next default run to 100 epochs to fit the scheduler window.
+- The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction currently uses 50k training scenes, 5k validation scenes, batch size 128, and scales the next default run to 150 epochs to fit the scheduler window.
 - The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.
