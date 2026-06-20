@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Resubmission after fixing module import path: train a smaller scaled AdaptiveNN visual-search run and write scoring/scores.json."
+milestone: method_runs
+notes: "Train corrected spatial-policy AdaptiveNN visual-search model for 20 epochs on 30k generated scenes; evaluate saved artifact for core-claim progress."

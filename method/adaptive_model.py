@@ -23,6 +23,25 @@ class ConvEncoder(nn.Module):
         return self.net(x).flatten(1)
 
 
+class GlanceGridEncoder(nn.Module):
+    """Low-resolution spatial encoder that preserves the 8x8 search layout."""
+
+    def __init__(self, hidden: int = 128, grid_size: int = 8) -> None:
+        super().__init__()
+        self.grid_size = grid_size
+        self.net = nn.Sequential(
+            nn.Conv2d(1, 32, 3, padding=1),
+            nn.GELU(),
+            nn.Conv2d(32, hidden, 3, padding=1),
+            nn.GELU(),
+            nn.AdaptiveAvgPool2d((grid_size, grid_size)),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        feats = self.net(x)
+        return feats.flatten(2).transpose(1, 2)
+
+
 class AdaptiveSearchNet(nn.Module):
     """Sequential fixation model with policy, value, and recurrent state.
 
@@ -48,14 +67,15 @@ class AdaptiveSearchNet(nn.Module):
         self.glance_size = glance_size
         self.num_cells = grid_size * grid_size
 
-        self.glance_net = ConvEncoder(1, hidden)
+        self.glance_net = GlanceGridEncoder(hidden, grid_size)
         self.perception_net = ConvEncoder(1, hidden)
         self.prompt = nn.Linear(10, hidden)
+        self.cell_pos = nn.Embedding(self.num_cells, hidden)
         self.state_update = nn.GRUCell(hidden, hidden)
-        self.policy = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, self.num_cells))
+        self.policy_cell = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1))
         self.value = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1), nn.Softplus())
         self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 10 * self.num_cells))
-        self.reg_head = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 10 * self.num_cells))
+        self.cell_digit_head = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 10))
 
     def _crop_cells(self, image: torch.Tensor, cells: torch.Tensor) -> torch.Tensor:
         bsz = image.shape[0]
@@ -78,31 +98,45 @@ class AdaptiveSearchNet(nn.Module):
 
     def forward(self, image: torch.Tensor, target_mask: torch.Tensor, sample: bool = True) -> dict[str, torch.Tensor | list[torch.Tensor]]:
         glance = F.interpolate(image, size=(self.glance_size, self.glance_size), mode="bilinear", align_corners=False)
-        state = torch.tanh(self.glance_net(glance) + self.prompt(target_mask))
+        grid_feats = self.glance_net(glance)
+        prompt = self.prompt(target_mask)
+        state = torch.tanh(grid_feats.mean(dim=1) + prompt)
+        reg_logits = self.cell_digit_head(grid_feats).transpose(1, 2).contiguous()
+        evidence_logits = reg_logits.clone()
+        visited = torch.zeros(image.shape[0], self.num_cells, dtype=torch.bool, device=image.device)
 
         logits_steps: list[torch.Tensor] = []
+        policy_logits_steps: list[torch.Tensor] = []
         log_probs: list[torch.Tensor] = []
         entropies: list[torch.Tensor] = []
         values: list[torch.Tensor] = []
         cells: list[torch.Tensor] = []
 
         for _ in range(self.max_fixations):
-            policy_logits = self.policy(state)
+            policy_context = torch.tanh(grid_feats + state[:, None, :] + prompt[:, None, :])
+            policy_logits = self.policy_cell(policy_context).squeeze(-1)
+            policy_logits = policy_logits.masked_fill(visited, -1e9)
             dist = Categorical(logits=policy_logits)
             cell = dist.sample() if sample else torch.argmax(policy_logits, dim=-1)
+            policy_logits_steps.append(policy_logits)
             log_probs.append(dist.log_prob(cell))
             entropies.append(dist.entropy())
             values.append(self.value(state).squeeze(-1))
             cells.append(cell)
+            visited.scatter_(1, cell[:, None], True)
 
             patch = self._crop_cells(image, cell)
             local = self.perception_net(patch)
-            state = self.state_update(local, state)
-            logits_steps.append(self._logits_from_state(state))
+            local_with_pos = local + self.cell_pos(cell)
+            state = self.state_update(local_with_pos, state)
+            local_digit_logits = self.cell_digit_head(local)
+            evidence_logits = evidence_logits.clone()
+            evidence_logits.scatter_(2, cell[:, None, None].expand(-1, 10, 1), local_digit_logits.unsqueeze(-1))
+            logits_steps.append(evidence_logits + 0.1 * self._logits_from_state(state))
 
-        reg_logits = self.reg_head(self.perception_net(glance)).view(image.shape[0], 10, self.num_cells)
         return {
             "logits_steps": logits_steps,
+            "policy_logits_steps": policy_logits_steps,
             "log_probs": log_probs,
             "entropies": entropies,
             "values": values,

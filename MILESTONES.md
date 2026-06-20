@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -11,6 +11,11 @@
 ### [2026-06-20 07:58] - none
 - First compute job failed before training due to a Python import-path issue.
 - Patched scripts to execute modules from the workspace root and resubmitted a smaller first training run.
+
+### [2026-06-20 08:01] - method_runs
+- Corrected job completed end-to-end and wrote `scoring/scores.json`.
+- Scores are far below the paper and below the RAM/DRAM baselines, so `core_claim` is not reached.
+- Added spatial coarse-grid perception, repeat-fixation masking, local evidence accumulation, and stronger policy supervision for the next run.
 
 ## Stop Justification
 
