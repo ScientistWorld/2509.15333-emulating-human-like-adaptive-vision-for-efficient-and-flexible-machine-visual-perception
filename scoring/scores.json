@@ -5,7 +5,7 @@
         "adaptive_nn": {
           "avg_fixations": 5.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.3164956569671631
+          "success_rate": 0.8950276374816895
         }
       }
     },
@@ -14,7 +14,7 @@
         "adaptive_nn": {
           "avg_fixations": 5.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.09113504737615585
+          "success_rate": 0.8169013857841492
         }
       }
     },
@@ -23,7 +23,7 @@
         "adaptive_nn": {
           "avg_fixations": 5.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.02639751508831978
+          "success_rate": 0.7220497131347656
         }
       }
     },
@@ -32,7 +32,7 @@
         "adaptive_nn": {
           "avg_fixations": 5.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.0008077544625848532
+          "success_rate": 0.4749596118927002
         }
       }
     }
