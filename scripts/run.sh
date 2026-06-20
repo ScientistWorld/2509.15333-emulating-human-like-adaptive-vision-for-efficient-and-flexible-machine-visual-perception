@@ -14,7 +14,7 @@ set -e
 cd /home/user
 
 python -m method.train_adaptive \
-  --epochs 50 \
+  --epochs 100 \
   --train-samples 50000 \
   --val-samples 5000 \
   --batch-size 128 \

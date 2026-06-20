@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -25,6 +25,11 @@
 - Corrected spatial-policy run completed and exceeded the paper's RAM/DRAM baselines on the 1-target visual-search setting: 0.316 success at 0.113 pixel fraction.
 - Multi-target success remains far below the paper, so this is a minimum one-setting core claim, not `core_claim_plus`.
 - Fixed policy-target tracking for already visited targets and prepared a larger follow-up run.
+
+### [2026-06-20 08:36] - core_claim_plus
+- Fixed remaining-target policy run completed for 50 epochs on 50k generated scenes.
+- AdaptiveNN-style search now exceeds the RAM/DRAM reference baselines on all four visual-search target counts while observing 0.113 of image pixels: 0.895, 0.817, 0.722, and 0.475 success for 1, 2, 3, and 5 requested digits.
+- Validation curves were still improving, especially for the 5-target case, so the next run scales the same method to 100 epochs.
 
 ## Stop Justification
 

@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Attempt core_claim_plus: train fixed remaining-target policy objective for 50 epochs on 50k generated scenes and evaluate multi-target visual-search scores."
+milestone: core_claim_plus
+notes: "Follow-up visual-search run: train the same AdaptiveNN implementation for 100 epochs on 50k generated scenes to improve the 5-target setting, then evaluate."

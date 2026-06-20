@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="checkpoints/adaptive_visual_search.pt")
     p.add_argument("--predictions", default="checkpoints/adaptive_predictions.json")
-    p.add_argument("--epochs", type=int, default=50)
+    p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--train-samples", type=int, default=50000)
     p.add_argument("--val-samples", type=int, default=5000)
     p.add_argument("--batch-size", type=int, default=128)
