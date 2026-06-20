@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Train corrected spatial-policy AdaptiveNN visual-search model for 20 epochs on 30k generated scenes; evaluate saved artifact for core-claim progress."
+notes: "Resubmit corrected spatial-policy AdaptiveNN run after fixing autograd mask mutation; train 20 epochs on 30k generated scenes and evaluate artifact."

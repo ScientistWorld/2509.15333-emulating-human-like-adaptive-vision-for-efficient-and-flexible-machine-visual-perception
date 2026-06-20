@@ -29,6 +29,8 @@ The first compute submission failed before training because Python executed `met
 
 The first successful training run did not learn the search task. The main cause was likely that the coarse glance encoder globally pooled spatial information before the fixation policy, leaving the policy without a usable map of candidate digit locations. The model now preserves an 8x8 coarse grid, masks repeated fixations, injects selected-cell position embeddings into the recurrent state, and accumulates local high-resolution evidence into the task logits.
 
+The first corrected spatial-policy job failed on the first backward pass because the recurrent fixation loop mutated the boolean visited-cell mask after using it in `masked_fill`. The mask update is now functional, avoiding autograd version conflicts.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction currently uses 30k training scenes, 5k validation scenes, batch size 128, and 20 epochs to fit the scheduler window.

@@ -115,7 +115,7 @@ class AdaptiveSearchNet(nn.Module):
         for _ in range(self.max_fixations):
             policy_context = torch.tanh(grid_feats + state[:, None, :] + prompt[:, None, :])
             policy_logits = self.policy_cell(policy_context).squeeze(-1)
-            policy_logits = policy_logits.masked_fill(visited, -1e9)
+            policy_logits = policy_logits.masked_fill(visited.clone(), -1e9)
             dist = Categorical(logits=policy_logits)
             cell = dist.sample() if sample else torch.argmax(policy_logits, dim=-1)
             policy_logits_steps.append(policy_logits)
@@ -123,7 +123,11 @@ class AdaptiveSearchNet(nn.Module):
             entropies.append(dist.entropy())
             values.append(self.value(state).squeeze(-1))
             cells.append(cell)
-            visited.scatter_(1, cell[:, None], True)
+            visited = visited.scatter(
+                1,
+                cell[:, None],
+                torch.ones_like(cell[:, None], dtype=torch.bool, device=image.device),
+            )
 
             patch = self._crop_cells(image, cell)
             local = self.perception_net(patch)
