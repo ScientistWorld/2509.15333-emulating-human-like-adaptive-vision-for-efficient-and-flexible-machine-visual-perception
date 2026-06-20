@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,3 +24,8 @@
 ### [2026-06-20 10:45] - core_claim
 - Continuation audit reset the trusted milestone to `core_claim` pending a fresh post-fix run.
 - Replaced hand-shaped target-hit rewards with differential task-loss rewards matching the paper's self-rewarding RL objective.
+
+### [2026-06-20 11:10] - core_claim_plus
+- Completed a fresh 150-epoch post-audit run with the supervised fixation stabilizer disabled and task-loss differential rewards as the policy-learning signal.
+- Reproduced the visual-search efficiency claim across 1, 2, 3, and 5 requested digit settings: success rates 0.957, 0.888, 0.866, and 0.742 while observing 0.113 of image pixels with 5 fixations.
+- The trusted artifact now beats the paper's RAM/DRAM visual-search baselines on all target-count settings and validates the reusable environment through `python validate.py --compare`.

@@ -11,19 +11,20 @@ The empty/template workspace has been replaced with a scaled reproduction of the
 
 ## Results
 
-The corrected remaining-target policy job completed end-to-end and supports `core_claim_plus` on the scaled visual-search benchmark. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation AdaptiveNN-style checkpoint was selected from epoch 147 and reached:
+The fresh post-audit job completed end-to-end and supports `core_claim_plus` on the scaled visual-search benchmark. This is the trusted reported artifact: the supervised fixation stabilizer is disabled, and fixation learning uses task-loss differential rewards with a learned value baseline. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation checkpoint was selected from epoch 149 and reached:
 
-- 1 requested digit: 0.967 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
-- 2 requested digits: 0.925 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
-- 3 requested digits: 0.888 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
-- 5 requested digits: 0.730 success at 0.113 pixel fraction, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
+- 1 requested digit: 0.957 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
+- 2 requested digits: 0.888 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
+- 3 requested digits: 0.866 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
+- 5 requested digits: 0.742 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
 
-The reproduced method is close to the paper's full-scale AdaptiveNN numbers for 1-3 requested digits and remains below the paper for 5-target search, but it beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint.
+The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint, which is the core efficiency claim.
+
+`python validate.py --compare` passes: `eval/` and `data/` do not import from `method/`, the evaluator reads method outputs rather than regenerating experiments, and `scoring/scores.json` mirrors the reference experiment structure.
 
 ## Remaining
 
-- Retrain the adaptive method with the optional supervised fixation stabilizer disabled, so the reported artifact relies on the paper-aligned self-rewarding policy-gradient path.
-- Optionally add the passive CNN baseline artifact once the adaptive method is finalized.
+- Optionally add the passive CNN baseline artifact once more compute is available.
 - Reproduce secondary paper tasks beyond visual search if budget allows.
 - Close the remaining 5-target gap by training closer to the paper scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs.
 
@@ -48,6 +49,8 @@ The 150-epoch run reached a best overall validation success of 0.878 at epoch 14
 Review after reactivation found that the training loop still contained a direct supervised fixation-policy stabilizer. That term is now optional and disabled by default; the next submitted job retrains the same AdaptiveNN architecture using representation learning, self-rewarding policy-gradient returns, and the learned value baseline as the active fixation-learning signal.
 
 A continuation audit found that the policy still received a shaped hit/miss target-cell reward. This has been replaced with the paper's self-rewarding signal: differential rewards computed from the task loss at each fixation step, with a learned value baseline and normalized policy-gradient returns. The optional supervised policy target remains available only behind a non-default flag for ablations and is not used by `scripts/run.sh` or `scripts/reproduce.sh`.
+
+The fresh self-rewarding run completed successfully in job `4e7e635e-c40` with exit code 0. The final evaluated artifact writes `checkpoints/adaptive_predictions.json` and `scoring/scores.json`; these are the current reported scores.
 
 ## Deviations from Paper
 
