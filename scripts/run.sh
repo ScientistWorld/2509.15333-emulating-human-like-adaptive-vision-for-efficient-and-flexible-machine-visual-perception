@@ -13,11 +13,11 @@ set -e
 
 cd /home/user
 
-python method/train_adaptive.py \
-  --epochs 8 \
-  --train-samples 20000 \
-  --val-samples 4000 \
-  --batch-size 128 \
+python -m method.train_adaptive \
+  --epochs 5 \
+  --train-samples 10000 \
+  --val-samples 2000 \
+  --batch-size 96 \
   --output checkpoints/adaptive_visual_search.pt \
   --predictions checkpoints/adaptive_predictions.json
 

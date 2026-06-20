@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "First compute run: train the scaled AdaptiveNN visual-search reproduction and write scoring/scores.json from the saved artifact."
+notes: "Resubmission after fixing module import path: train a smaller scaled AdaptiveNN visual-search run and write scoring/scores.json."

@@ -17,4 +17,4 @@ set -e
 
 cd /home/user
 
-python baseline/passive_cnn.py "$@"
+python -m baseline.passive_cnn "$@"

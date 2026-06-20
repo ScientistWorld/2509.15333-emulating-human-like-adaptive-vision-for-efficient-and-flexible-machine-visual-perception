@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-python method/train_adaptive.py "$@"
+python -m method.train_adaptive "$@"
 bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions.json

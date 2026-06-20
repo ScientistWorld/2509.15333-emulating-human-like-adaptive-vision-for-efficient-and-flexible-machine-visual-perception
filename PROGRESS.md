@@ -25,8 +25,10 @@ Reference visual-search success rates from the paper are recorded in `scoring/re
 
 The previous workspace did not contain a real method or evaluation implementation. This turn added the missing implementation and packaging instead of preserving the empty template.
 
+The first compute submission failed before training because Python executed `method/train_adaptive.py` as a file, which hid the workspace root from `sys.path` and made `data.visual_search` unimportable. The scripts now use `python -m ...` from `/home/user`, with package markers added for `data/`, `method/`, `baseline/`, and `eval/`.
+
 ## Deviations from Paper
 
-- The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction starts with 20k training scenes, 4k validation scenes, batch size 128, and 8 epochs to fit the first compute pass.
+- The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction starts with 10k training scenes, 2k validation scenes, batch size 96, and 5 epochs to fit the first compute pass.
 - The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.
