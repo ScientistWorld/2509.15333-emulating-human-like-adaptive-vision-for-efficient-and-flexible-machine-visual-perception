@@ -84,6 +84,9 @@ shared/
 .envrc
 .claude/
 .codex/
+.git-shims/
+__pycache__/
+**/__pycache__/
 
 # Agent-generated scaffolding files
 codex/

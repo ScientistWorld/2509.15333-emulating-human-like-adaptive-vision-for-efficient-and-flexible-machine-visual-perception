@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/train_adaptive.py "$@"
+bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions.json

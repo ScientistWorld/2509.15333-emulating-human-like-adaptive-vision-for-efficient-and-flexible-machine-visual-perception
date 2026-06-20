@@ -2,36 +2,31 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The empty/template workspace has been replaced with a scaled reproduction of the paper's visual-search experiment. The current implementation includes:
+
+- MNIST IDX loading and deterministic visual-search scene generation.
+- An AdaptiveNN-style model with coarse glance perception, local fixation perception, recurrent state updates, a fixation policy, value estimates, task predictions at every step, regularization, and self-distillation.
+- An independent evaluator that reads saved JSON artifacts and writes `scoring/scores.json`.
+- Idempotent MNIST download, method, baseline, evaluation, and reproduction scripts.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed in this continuation yet, so no reproduced score is claimed. The first job submission trains the adaptive method on 20,000 generated scenes and evaluates on 4,000 validation scenes.
+
+Reference visual-search success rates from the paper are recorded in `scoring/reference.json`: AdaptiveNN reports 0.952, 0.933, 0.907, and 0.870 success for 1, 2, 3, and 5 requested digits, with RAM/DRAM baselines near 0.16-0.20.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU job and inspect `scoring/scores.json`.
+- If success is only near the RAM/DRAM baseline, diagnose training, data generation, or reward issues before claiming `core_claim`.
+- Optionally add the passive CNN baseline artifact once the adaptive method is confirmed working.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The previous workspace did not contain a real method or evaluation implementation. This turn added the missing implementation and packaging instead of preserving the empty template.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction starts with 20k training scenes, 4k validation scenes, batch size 128, and 8 epochs to fit the first compute pass.
+- The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
+- The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.

@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Train AdaptiveNN on the scaled visual-search benchmark."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+
+from data.visual_search import SearchConfig, VisualSearchDataset, collate_search
+from method.adaptive_model import AdaptiveSearchNet, exact_success, target_cell_loss, target_cell_loss_per_sample
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser()
+    p.add_argument("--output", default="checkpoints/adaptive_visual_search.pt")
+    p.add_argument("--predictions", default="checkpoints/adaptive_predictions.json")
+    p.add_argument("--epochs", type=int, default=8)
+    p.add_argument("--train-samples", type=int, default=20000)
+    p.add_argument("--val-samples", type=int, default=4000)
+    p.add_argument("--batch-size", type=int, default=128)
+    p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--image-size", type=int, default=224)
+    p.add_argument("--digit-size", type=int, default=28)
+    p.add_argument("--grid-size", type=int, default=8)
+    p.add_argument("--patch-size", type=int, default=28)
+    p.add_argument("--max-fixations", type=int, default=5)
+    p.add_argument("--glance-size", type=int, default=42)
+    p.add_argument("--seed", type=int, default=7)
+    return p.parse_args()
+
+
+def make_loader(split: str, length: int, cfg: SearchConfig, batch_size: int, shuffle: bool) -> DataLoader:
+    ds = VisualSearchDataset(split=split, length=length, config=cfg)
+    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle, num_workers=2, collate_fn=collate_search, pin_memory=True)
+
+
+def train() -> None:
+    args = parse_args()
+    torch.manual_seed(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    cfg = SearchConfig(image_size=args.image_size, digit_size=args.digit_size, grid_size=args.grid_size, seed=args.seed)
+    train_loader = make_loader("train", args.train_samples, cfg, args.batch_size, True)
+    val_loader = make_loader("val", args.val_samples, cfg, args.batch_size, False)
+
+    model = AdaptiveSearchNet(
+        image_size=args.image_size,
+        grid_size=args.grid_size,
+        patch_size=args.patch_size,
+        max_fixations=args.max_fixations,
+        glance_size=args.glance_size,
+    ).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+
+    for epoch in range(args.epochs):
+        model.train()
+        totals = {"loss": 0.0, "success": 0.0, "count": 0}
+        for batch in train_loader:
+            image = batch["image"].to(device)
+            mask = batch["target_mask"].to(device)
+            cells = batch["digit_cells"].to(device)
+            out = model(image, mask, sample=True)
+            per_sample_step_losses = torch.stack([target_cell_loss_per_sample(logits, cells, mask) for logits in out["logits_steps"]])
+            step_losses = per_sample_step_losses.mean(dim=1)
+            rep_loss = per_sample_step_losses.mean()
+            reg_loss = target_cell_loss(out["reg_logits"], cells, mask)
+            final_logits = out["logits_steps"][-1].detach()
+            distill = torch.stack([
+                torch.nn.functional.kl_div(
+                    torch.nn.functional.log_softmax(logits, dim=-1),
+                    torch.nn.functional.softmax(final_logits, dim=-1),
+                    reduction="batchmean",
+                )
+                for logits in out["logits_steps"][:-1]
+            ]).mean()
+
+            rewards = []
+            prev = torch.zeros_like(per_sample_step_losses[0].detach())
+            for loss_t in per_sample_step_losses.detach():
+                rewards.append(prev - loss_t)
+                prev = loss_t
+            returns = []
+            running = torch.zeros(image.shape[0], device=device)
+            for reward in reversed(rewards):
+                running = reward + 0.9 * running
+                returns.append(running)
+            returns = list(reversed(returns))
+            policy_loss = torch.stack([
+                -(ret - val.detach()) * logp - 0.01 * ent
+                for ret, val, logp, ent in zip(returns, out["values"], out["log_probs"], out["entropies"])
+            ]).mean()
+            value_loss = torch.stack([
+                torch.nn.functional.smooth_l1_loss(val, ret)
+                for ret, val in zip(returns, out["values"])
+            ]).mean()
+            loss = rep_loss + 2.0 * reg_loss + distill + 0.2 * policy_loss + 0.5 * value_loss
+
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+
+            with torch.no_grad():
+                success = exact_success(out["logits_steps"][-1], cells, mask).sum().item()
+            totals["loss"] += float(loss.item()) * image.shape[0]
+            totals["success"] += success
+            totals["count"] += image.shape[0]
+        val_metrics = evaluate_model(model, val_loader, device, args)
+        print(
+            json.dumps({
+                "epoch": epoch + 1,
+                "train_loss": totals["loss"] / totals["count"],
+                "train_success": totals["success"] / totals["count"],
+                **val_metrics,
+            }),
+            flush=True,
+        )
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"model": model.state_dict(), "args": vars(args)}, args.output)
+    write_predictions(model, val_loader, device, args)
+
+
+@torch.no_grad()
+def evaluate_model(model: AdaptiveSearchNet, loader: DataLoader, device: torch.device, args: argparse.Namespace) -> dict[str, float]:
+    model.eval()
+    successes = []
+    by_count: dict[int, list[torch.Tensor]] = {1: [], 2: [], 3: [], 5: []}
+    for batch in loader:
+        image = batch["image"].to(device)
+        mask = batch["target_mask"].to(device)
+        cells = batch["digit_cells"].to(device)
+        out = model(image, mask, sample=False)
+        success = exact_success(out["logits_steps"][-1], cells, mask).cpu()
+        successes.append(success)
+        target_count = batch["target_count"].cpu()
+        for count in by_count:
+            selected = target_count == count
+            if selected.any():
+                by_count[count].append(success[selected])
+    success_rate = torch.cat(successes).mean().item()
+    pixel_fraction = (args.glance_size**2 + args.max_fixations * args.patch_size**2) / (args.image_size**2)
+    return {
+        "val_success_rate": success_rate,
+        "success_by_targets": {
+            str(count): float(torch.cat(values).mean().item()) if values else 0.0
+            for count, values in by_count.items()
+        },
+        "avg_fixations": float(args.max_fixations),
+        "pixel_fraction": float(pixel_fraction),
+    }
+
+
+@torch.no_grad()
+def write_predictions(model: AdaptiveSearchNet, loader: DataLoader, device: torch.device, args: argparse.Namespace) -> None:
+    metrics = evaluate_model(model, loader, device, args)
+    payload = {"method": "adaptive_nn", "experiment": "visual_search_scaled", "metrics": metrics}
+    Path(args.predictions).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.predictions).write_text(json.dumps(payload, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    train()

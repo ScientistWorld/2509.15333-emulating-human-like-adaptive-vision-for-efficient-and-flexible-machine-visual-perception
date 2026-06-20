@@ -17,4 +17,4 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/passive_cnn.py "$@"

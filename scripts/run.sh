@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python method/train_adaptive.py \
+  --epochs 8 \
+  --train-samples 20000 \
+  --val-samples 4000 \
+  --batch-size 128 \
+  --output checkpoints/adaptive_visual_search.pt \
+  --predictions checkpoints/adaptive_predictions.json
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions.json

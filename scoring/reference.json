@@ -1,0 +1,61 @@
+{
+  "experiments": {
+    "visual_search_1_digit": {
+      "description": "Visual search for exactly one requested MNIST digit in multi-digit scenes, Supplementary Data Table 18.",
+      "weight": 0.25,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "ram": {"type": "baseline", "success_rate": 0.164},
+        "dram": {"type": "baseline", "success_rate": 0.203},
+        "adaptive_nn": {"type": "proposed", "success_rate": 0.952}
+      }
+    },
+    "visual_search_2_digits": {
+      "description": "Visual search for exactly two requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
+      "weight": 0.25,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "dram": {"type": "baseline", "success_rate": 0.196},
+        "adaptive_nn": {"type": "proposed", "success_rate": 0.933}
+      }
+    },
+    "visual_search_3_digits": {
+      "description": "Visual search for exactly three requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
+      "weight": 0.25,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "dram": {"type": "baseline", "success_rate": 0.191},
+        "adaptive_nn": {"type": "proposed", "success_rate": 0.907}
+      }
+    },
+    "visual_search_5_digits": {
+      "description": "Visual search for exactly five requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
+      "weight": 0.25,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "dram": {"type": "baseline", "success_rate": 0.189},
+        "adaptive_nn": {"type": "proposed", "success_rate": 0.870}
+      }
+    }
+  }
+}

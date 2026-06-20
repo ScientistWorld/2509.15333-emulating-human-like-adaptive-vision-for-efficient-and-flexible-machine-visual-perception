@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a vision system solve demanding visual search tasks in cluttered scenes while using only a small fraction of the full image pixels at inference time?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+High-resolution perception is expensive when every pixel is processed uniformly. A useful solution should preserve task success while keeping visual computation bounded by the amount of task-relevant evidence rather than by full scene size.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The benchmark asks a model to localize requested MNIST digit classes in scenes containing 6-10 non-repeating digits on a black background. A successful solution retrieves exactly all requested digit locations for target counts of 1, 2, 3, and 5, while reporting the fraction of image pixels inspected and the average number of high-resolution observations used.
