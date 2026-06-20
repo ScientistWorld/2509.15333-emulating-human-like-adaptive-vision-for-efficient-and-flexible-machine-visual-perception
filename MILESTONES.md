@@ -41,5 +41,4 @@
 - The reproduction closely matches the paper on 1-3 target search and remains far above the reported RAM/DRAM baselines for 5-target search, but secondary paper tasks were not reproduced.
 
 ## Stop Justification
-
-Stopped at `core_claim_plus`: the packaged environment validates, the core visual-search claim is reproduced across all target-count settings, and the remaining unreproduced work is secondary paper tasks plus a residual 5-target gap that would require substantially larger-scale training.
+- Completed at milestone `core_claim_plus`.

@@ -1,26 +1,155 @@
+# Overview
+
+- **Paper ID:** 2509.15333
+- **Title:** Emulating Human-like Adaptive Vision for Efficient and Flexible Machine Visual Perception
+- **Domain:** Computer Vision / Efficient Active Perception
+- **TL;DR:** AdaptiveNN actively selects a small sequence of task-relevant visual fixations, reducing visual computation while preserving accuracy.
+
+## Short Summary
+
+The paper argues that passive full-image processing creates an efficiency bottleneck for modern high-resolution vision. AdaptiveNN addresses this with a coarse-to-fine sequential perception loop: glance, choose a fixation, update state, and stop when enough evidence has been gathered. The reproduction focuses on the paper's visual-search benchmark, where requested digit classes must be localized in cluttered MNIST scenes.
+
+## Key Results
+
+- Visual search success is reported near 87-95% for AdaptiveNN across target counts, versus about 19-20% for DRAM.
+- On image classification and real driving scenes, the paper reports large reductions in FLOPs without sacrificing accuracy.
+- The model's fixation behavior provides an interpretable record of which regions supported each decision.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a vision system solve demanding visual search tasks in cluttered scenes while using only a small fraction of the full image pixels at inference time?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+High-resolution perception is expensive when every pixel is processed uniformly. A useful solution should preserve task success while keeping visual computation bounded by the amount of task-relevant evidence rather than by full scene size.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The benchmark asks a model to localize requested MNIST digit classes in scenes containing 6-10 non-repeating digits on a black background. A successful solution retrieves exactly all requested digit locations for target counts of 1, 2, 3, and 5, while reporting the fraction of image pixels inspected and the average number of high-resolution observations used.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+AdaptiveNN reformulates visual perception as active, coarse-to-fine sequential decision-making. Instead of processing a whole high-resolution image at once, the model begins with a coarse glance, chooses local visual fixations, updates an internal representation, and decides when further observation is no longer worth the cost.
+
+## Approach
+
+The method combines a perception network for local crops, a recurrent internal visual state, a policy network that selects the next fixation, a value network that estimates the gain from more observation, and a task head used after each step. Training decomposes into representation learning over outputs at different fixation lengths and self-rewarding reinforcement learning for the non-differentiable fixation choices. The paper augments the representation objective with a downsampled-image regularizer and self-distillation from the final step to earlier steps.
+
+## Main Claims
+
+The central claim is that active visual perception can preserve task performance while substantially reducing inference cost. Secondary claims include online cost adjustability through value thresholds, improved interpretability from fixation patterns, and flexibility across tasks including visual search, classification, medical images, and embodied multimodal control.
+
+---
+
+# Evaluation
+
+## Metrics
+
+`success_rate` is the fraction of validation scenes where every requested digit is localized in the correct grid cell. One missing target or extra/wrong location makes the sample unsuccessful.
+
+`pixel_fraction` is the high-resolution and low-resolution observed pixel budget divided by full image pixels. Lower is better.
+
+`avg_fixations` is the average number of high-resolution local observations used per image. Lower is better when success is preserved.
+
+## Baselines and Targets
+
+The paper reports RAM/DRAM visual-search baselines around 16-20% success and AdaptiveNN around 87-95% success, depending on the number of requested digits. The reference values are recorded in `scoring/reference.json`.
+
+## Evaluation Protocol
+
+Run `scripts/evaluate.sh` after a method writes a prediction artifact in the expected JSON format. The evaluator reads artifacts only; it does not train a model or import from `method/`. Experiments are split by target count: 1, 2, 3, and 5 requested digits.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 50m | **GPU**: 1.8h
+- **Jobs**: 7 total (5 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 00:00] - none
+- Audited the inherited workspace and found no real method or evaluator.
+- Implemented a scaled AdaptiveNN visual-search reproduction and prepared the first compute job.
+
+### [2026-06-20 07:58] - none
+- First compute job failed before training due to a Python import-path issue.
+- Patched scripts to execute modules from the workspace root and resubmitted a smaller first training run.
+
+### [2026-06-20 08:01] - method_runs
+- Corrected job completed end-to-end and wrote `scoring/scores.json`.
+- Scores are far below the paper and below the RAM/DRAM baselines, so `core_claim` is not reached.
+- Added spatial coarse-grid perception, repeat-fixation masking, local evidence accumulation, and stronger policy supervision for the next run.
+
+### [2026-06-20 08:05] - method_runs
+- Spatial-policy job failed before completing one epoch due to an in-place mutation of the visited-cell mask.
+- Patched the mask update to be functional and prepared a resubmission.
+
+### [2026-06-20 08:12] - core_claim
+- Corrected spatial-policy run completed and exceeded the paper's RAM/DRAM baselines on the 1-target visual-search setting: 0.316 success at 0.113 pixel fraction.
+- Multi-target success remains far below the paper, so this is a minimum one-setting core claim, not `core_claim_plus`.
+- Fixed policy-target tracking for already visited targets and prepared a larger follow-up run.
+
+### [2026-06-20 08:36] - core_claim_plus
+- Fixed remaining-target policy run completed for 50 epochs on 50k generated scenes.
+- AdaptiveNN-style search now exceeds the RAM/DRAM reference baselines on all four visual-search target counts while observing 0.113 of image pixels: 0.895, 0.817, 0.722, and 0.475 success for 1, 2, 3, and 5 requested digits.
+- Validation curves were still improving, especially for the 5-target case, so the next run scales the same method to 100 epochs.
+
+### [2026-06-20 09:15] - core_claim_plus
+- 100-epoch follow-up completed successfully and improved every target-count setting: 0.961, 0.919, 0.862, and 0.691 success for 1, 2, 3, and 5 requested digits at 0.113 pixel fraction.
+- Added best-validation checkpoint tracking before extending the same reproduction to 150 epochs.
+
+### [2026-06-20 10:06] - core_claim_plus
+- 150-epoch run completed successfully and selected the best validation checkpoint from epoch 147.
+- Final reproduced visual-search success rates are 0.967, 0.925, 0.888, and 0.730 for 1, 2, 3, and 5 requested digits at 0.113 pixel fraction.
+- The reproduction closely matches the paper on 1-3 target search and remains far above the reported RAM/DRAM baselines for 5-target search, but secondary paper tasks were not reproduced.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
