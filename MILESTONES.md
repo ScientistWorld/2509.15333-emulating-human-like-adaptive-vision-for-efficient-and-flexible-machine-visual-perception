@@ -23,4 +23,4 @@
 - These numbers are expected to be recovered by the next CPU verification job from the saved checkpoint using independently recomputed labels and metrics.
 
 ## Stop Justification
-- Not stopped. A CPU verification job is being submitted to regenerate per-sample prediction artifacts from the trained checkpoint and score them with the hardened evaluator.
+- Completed at milestone `method_runs`.
