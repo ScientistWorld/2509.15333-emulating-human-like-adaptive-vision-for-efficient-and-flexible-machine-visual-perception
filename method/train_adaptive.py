@@ -18,8 +18,8 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="checkpoints/adaptive_visual_search.pt")
     p.add_argument("--predictions", default="checkpoints/adaptive_predictions.json")
-    p.add_argument("--epochs", type=int, default=20)
-    p.add_argument("--train-samples", type=int, default=30000)
+    p.add_argument("--epochs", type=int, default=50)
+    p.add_argument("--train-samples", type=int, default=50000)
     p.add_argument("--val-samples", type=int, default=5000)
     p.add_argument("--batch-size", type=int, default=128)
     p.add_argument("--lr", type=float, default=3e-4)
@@ -50,19 +50,27 @@ def selected_target_reward(cells: list[torch.Tensor], digit_cells: torch.Tensor,
     return rewards
 
 
-def target_policy_loss(policy_logits: list[torch.Tensor], digit_cells: torch.Tensor, target_mask: torch.Tensor) -> torch.Tensor:
+def target_policy_loss(
+    policy_logits: list[torch.Tensor],
+    sampled_cells: list[torch.Tensor],
+    digit_cells: torch.Tensor,
+    target_mask: torch.Tensor,
+) -> torch.Tensor:
     losses = []
     visited_targets = torch.zeros_like(target_mask, dtype=torch.bool)
     requested = target_mask > 0.5
-    for logits in policy_logits:
+    for logits, sampled_cell in zip(policy_logits, sampled_cells):
         valid_digits = requested & (~visited_targets)
         valid_cells = digit_cells.clamp_min(0)
         log_probs = torch.nn.functional.log_softmax(logits, dim=-1)
-        target_log_probs = log_probs.gather(1, valid_cells) * valid_digits
-        denom = valid_digits.sum(dim=1).clamp_min(1)
-        losses.append(-(target_log_probs.sum(dim=1) / denom).mean())
-        pred_cell = torch.argmax(logits, dim=-1)
-        visited_targets = visited_targets | ((digit_cells == pred_cell[:, None]) & requested)
+        valid_cell_mask = (
+            torch.nn.functional.one_hot(valid_cells, num_classes=logits.shape[1]).bool()
+            & valid_digits.unsqueeze(-1)
+        ).any(dim=1)
+        has_target = valid_cell_mask.any(dim=1)
+        target_mass = torch.logsumexp(log_probs.masked_fill(~valid_cell_mask, -1e9), dim=1)
+        losses.append(torch.where(has_target, -target_mass, torch.zeros_like(target_mass)).mean())
+        visited_targets = visited_targets | ((digit_cells == sampled_cell[:, None]) & requested)
     return torch.stack(losses).mean()
 
 
@@ -124,8 +132,8 @@ def train() -> None:
                 torch.nn.functional.smooth_l1_loss(val, ret)
                 for ret, val in zip(returns, out["values"])
             ]).mean()
-            policy_target = target_policy_loss(out["policy_logits_steps"], cells, mask)
-            loss = rep_loss + 2.0 * reg_loss + distill + 0.2 * policy_loss + 0.5 * value_loss + 0.5 * policy_target
+            policy_target = target_policy_loss(out["policy_logits_steps"], out["cells"], cells, mask)
+            loss = rep_loss + 2.0 * reg_loss + distill + 0.2 * policy_loss + 0.5 * value_loss + policy_target
 
             opt.zero_grad(set_to_none=True)
             loss.backward()

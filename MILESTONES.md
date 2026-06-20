@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,6 +20,11 @@
 ### [2026-06-20 08:05] - method_runs
 - Spatial-policy job failed before completing one epoch due to an in-place mutation of the visited-cell mask.
 - Patched the mask update to be functional and prepared a resubmission.
+
+### [2026-06-20 08:12] - core_claim
+- Corrected spatial-policy run completed and exceeded the paper's RAM/DRAM baselines on the 1-target visual-search setting: 0.316 success at 0.113 pixel fraction.
+- Multi-target success remains far below the paper, so this is a minimum one-setting core claim, not `core_claim_plus`.
+- Fixed policy-target tracking for already visited targets and prepared a larger follow-up run.
 
 ## Stop Justification
 

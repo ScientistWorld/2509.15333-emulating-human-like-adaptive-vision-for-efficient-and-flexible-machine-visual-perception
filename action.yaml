@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Resubmit corrected spatial-policy AdaptiveNN run after fixing autograd mask mutation; train 20 epochs on 30k generated scenes and evaluate artifact."
+milestone: core_claim
+notes: "Attempt core_claim_plus: train fixed remaining-target policy objective for 50 epochs on 50k generated scenes and evaluate multi-target visual-search scores."
