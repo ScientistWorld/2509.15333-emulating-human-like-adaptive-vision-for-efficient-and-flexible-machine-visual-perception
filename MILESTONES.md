@@ -35,6 +35,11 @@
 - 100-epoch follow-up completed successfully and improved every target-count setting: 0.961, 0.919, 0.862, and 0.691 success for 1, 2, 3, and 5 requested digits at 0.113 pixel fraction.
 - Added best-validation checkpoint tracking before extending the same reproduction to 150 epochs.
 
+### [2026-06-20 10:06] - core_claim_plus
+- 150-epoch run completed successfully and selected the best validation checkpoint from epoch 147.
+- Final reproduced visual-search success rates are 0.967, 0.925, 0.888, and 0.730 for 1, 2, 3, and 5 requested digits at 0.113 pixel fraction.
+- The reproduction closely matches the paper on 1-3 target search and remains far above the reported RAM/DRAM baselines for 5-target search, but secondary paper tasks were not reproduced.
+
 ## Stop Justification
 
-Not stopped.
+Stopped at `core_claim_plus`: the packaged environment validates, the core visual-search claim is reproduced across all target-count settings, and the remaining unreproduced work is secondary paper tasks plus a residual 5-target gap that would require substantially larger-scale training.
