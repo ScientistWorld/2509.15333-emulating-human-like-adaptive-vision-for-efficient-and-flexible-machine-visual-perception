@@ -1,0 +1,40 @@
+{
+  "experiments": {
+    "visual_search_1_digit": {
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.014084506779909134
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.0
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.0
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.0
+        }
+      }
+    }
+  }
+}
