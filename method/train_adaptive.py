@@ -96,7 +96,10 @@ def train() -> None:
     if args.eval_only:
         if not args.resume:
             raise ValueError("--eval-only requires --resume")
-        checkpoint = torch.load(args.resume, map_location="cpu")
+        try:
+            checkpoint = torch.load(args.resume, map_location="cpu", weights_only=False)
+        except TypeError:
+            checkpoint = torch.load(args.resume, map_location="cpu")
         state = checkpoint.get("model", checkpoint)
         model.load_state_dict(state)
         write_predictions(model, val_loader, device, args)
