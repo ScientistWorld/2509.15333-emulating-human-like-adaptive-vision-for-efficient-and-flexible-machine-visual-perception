@@ -185,4 +185,7 @@ Run `scripts/evaluate.sh` after a method writes a prediction artifact in the exp
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
