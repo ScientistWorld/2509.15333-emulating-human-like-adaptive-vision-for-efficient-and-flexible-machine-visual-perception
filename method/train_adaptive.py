@@ -10,8 +10,9 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
+from data.search_metrics import exact_success, target_cell_loss, target_cell_loss_per_sample
 from data.visual_search import SearchConfig, VisualSearchDataset, collate_search
-from method.adaptive_model import AdaptiveSearchNet, exact_success, target_cell_loss, target_cell_loss_per_sample
+from method.adaptive_model import AdaptiveSearchNet
 
 
 def parse_args() -> argparse.Namespace:
@@ -29,6 +30,15 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--patch-size", type=int, default=28)
     p.add_argument("--max-fixations", type=int, default=5)
     p.add_argument("--glance-size", type=int, default=42)
+    p.add_argument(
+        "--policy-target-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "Optional supervised fixation stabilizer. The paper-aligned default is 0, "
+            "so policy learning is driven by self-rewarding policy gradients from task loss."
+        ),
+    )
     p.add_argument("--seed", type=int, default=7)
     return p.parse_args()
 
@@ -142,7 +152,14 @@ def train() -> None:
                 for ret, val in zip(returns, out["values"])
             ]).mean()
             policy_target = target_policy_loss(out["policy_logits_steps"], out["cells"], cells, mask)
-            loss = rep_loss + 2.0 * reg_loss + distill + 0.2 * policy_loss + 0.5 * value_loss + policy_target
+            loss = (
+                rep_loss
+                + 2.0 * reg_loss
+                + distill
+                + 0.2 * policy_loss
+                + 0.5 * value_loss
+                + args.policy_target_weight * policy_target
+            )
 
             opt.zero_grad(set_to_none=True)
             loss.backward()

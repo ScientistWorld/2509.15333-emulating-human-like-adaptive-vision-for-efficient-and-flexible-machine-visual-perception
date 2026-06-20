@@ -22,6 +22,7 @@ The reproduced method is close to the paper's full-scale AdaptiveNN numbers for 
 
 ## Remaining
 
+- Retrain the adaptive method with the optional supervised fixation stabilizer disabled, so the reported artifact relies on the paper-aligned self-rewarding policy-gradient path.
 - Optionally add the passive CNN baseline artifact once the adaptive method is finalized.
 - Reproduce secondary paper tasks beyond visual search if budget allows.
 - Close the remaining 5-target gap by training closer to the paper scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs.
@@ -43,6 +44,8 @@ The corrected remaining-target policy objective produced stable losses and stron
 The 100-epoch run reached 0.858 overall validation success. The 1-target result now slightly exceeds the paper's AdaptiveNN number, while 2-target and 3-target search are close to the reported values. The 5-target setting remains the largest gap, but it improved from 0.475 to 0.691.
 
 The 150-epoch run reached a best overall validation success of 0.878 at epoch 147. The resulting evaluated artifact improved 5-target search to 0.730 and pushed the 1-target setting above the paper's reported AdaptiveNN result. The validation curve was beginning to plateau under the one-hour job limit, so the environment is packaged at `core_claim_plus` rather than extending the same scaled run again.
+
+Review after reactivation found that the training loop still contained a direct supervised fixation-policy stabilizer. That term is now optional and disabled by default; the next submitted job retrains the same AdaptiveNN architecture using representation learning, self-rewarding policy-gradient returns, and the learned value baseline as the active fixation-learning signal.
 
 ## Deviations from Paper
 

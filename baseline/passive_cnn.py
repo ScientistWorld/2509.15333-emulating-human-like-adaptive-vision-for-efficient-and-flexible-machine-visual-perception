@@ -11,8 +11,8 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
+from data.search_metrics import exact_success, target_cell_loss
 from data.visual_search import SearchConfig, VisualSearchDataset, collate_search
-from method.adaptive_model import exact_success, target_cell_loss
 
 
 class PassiveCNN(nn.Module):
