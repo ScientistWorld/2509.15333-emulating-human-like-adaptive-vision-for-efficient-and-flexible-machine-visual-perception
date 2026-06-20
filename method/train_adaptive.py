@@ -40,6 +40,8 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--resume", default="", help="Checkpoint to load for eval-only prediction export.")
+    p.add_argument("--eval-only", action="store_true", help="Load --resume and export predictions without training.")
     return p.parse_args()
 
 
@@ -91,6 +93,14 @@ def train() -> None:
         max_fixations=args.max_fixations,
         glance_size=args.glance_size,
     ).to(device)
+    if args.eval_only:
+        if not args.resume:
+            raise ValueError("--eval-only requires --resume")
+        checkpoint = torch.load(args.resume, map_location="cpu")
+        state = checkpoint.get("model", checkpoint)
+        model.load_state_dict(state)
+        write_predictions(model, val_loader, device, args)
+        return
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
 
     best_state = clone_state_dict(model)
@@ -221,8 +231,41 @@ def evaluate_model(model: AdaptiveSearchNet, loader: DataLoader, device: torch.d
 
 @torch.no_grad()
 def write_predictions(model: AdaptiveSearchNet, loader: DataLoader, device: torch.device, args: argparse.Namespace) -> None:
-    metrics = evaluate_model(model, loader, device, args)
-    payload = {"method": "adaptive_nn", "experiment": "visual_search_scaled", "metrics": metrics}
+    model.eval()
+    records = []
+    for batch in loader:
+        image = batch["image"].to(device)
+        mask = batch["target_mask"].to(device)
+        out = model(image, mask, sample=False)
+        pred_cells = out["logits_steps"][-1].argmax(dim=-1).cpu()
+        fixation_cells = torch.stack(out["cells"], dim=1).cpu()
+        for row in range(image.shape[0]):
+            records.append(
+                {
+                    "index": int(batch["index"][row].item()),
+                    "pred_cells": [int(x) for x in pred_cells[row].tolist()],
+                    "fixation_cells": [int(x) for x in fixation_cells[row].tolist()],
+                }
+            )
+    payload = {
+        "method": "adaptive_nn",
+        "experiment": "visual_search_scaled",
+        "split": "val",
+        "config": {
+            "image_size": args.image_size,
+            "digit_size": args.digit_size,
+            "grid_size": args.grid_size,
+            "seed": args.seed,
+            "val_samples": args.val_samples,
+        },
+        "observation": {
+            "glance_size": args.glance_size,
+            "patch_size": args.patch_size,
+            "max_fixations": args.max_fixations,
+            "full_image": False,
+        },
+        "records": records,
+    }
     Path(args.predictions).parent.mkdir(parents=True, exist_ok=True)
     Path(args.predictions).write_text(json.dumps(payload, indent=2) + "\n")
 

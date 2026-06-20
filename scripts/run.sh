@@ -14,8 +14,10 @@ set -e
 cd /home/user
 
 python -m method.train_adaptive \
-  --epochs 150 \
-  --train-samples 50000 \
+  --eval-only \
+  --resume checkpoints/adaptive_visual_search.pt \
+  --epochs 1 \
+  --train-samples 1 \
   --val-samples 5000 \
   --batch-size 128 \
   --policy-target-weight 0.0 \
@@ -23,3 +25,4 @@ python -m method.train_adaptive \
   --predictions checkpoints/adaptive_predictions.json
 
 bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions.json
+python validate.py --compare

@@ -77,11 +77,25 @@ def main() -> None:
             opt.step()
         metrics = evaluate(model, val_loader, device)
         print(json.dumps({"epoch": epoch + 1, **metrics}), flush=True)
-    metrics = evaluate(model, val_loader, device)
+    records = collect_predictions(model, val_loader, device)
     payload = {
         "method": "passive_cnn",
         "experiment": "visual_search_scaled",
-        "metrics": {**metrics, "pixel_fraction": 1.0, "avg_fixations": 0.0},
+        "split": "val",
+        "config": {
+            "image_size": args.image_size,
+            "digit_size": args.digit_size,
+            "grid_size": args.grid_size,
+            "seed": args.seed,
+            "val_samples": args.val_samples,
+        },
+        "observation": {
+            "glance_size": 0,
+            "patch_size": args.image_size,
+            "max_fixations": 0,
+            "full_image": True,
+        },
+        "records": records,
     }
     Path(args.predictions).parent.mkdir(parents=True, exist_ok=True)
     Path(args.predictions).write_text(json.dumps(payload, indent=2) + "\n")
@@ -108,6 +122,24 @@ def evaluate(model: PassiveCNN, loader: DataLoader, device: torch.device) -> dic
             for count, values in by_count.items()
         },
     }
+
+
+@torch.no_grad()
+def collect_predictions(model: PassiveCNN, loader: DataLoader, device: torch.device) -> list[dict[str, object]]:
+    model.eval()
+    records = []
+    for batch in loader:
+        logits = model(batch["image"].to(device))
+        pred_cells = logits.argmax(dim=-1).cpu()
+        for row in range(pred_cells.shape[0]):
+            records.append(
+                {
+                    "index": int(batch["index"][row].item()),
+                    "pred_cells": [int(x) for x in pred_cells[row].tolist()],
+                    "fixation_cells": [],
+                }
+            )
+    return records
 
 
 if __name__ == "__main__":

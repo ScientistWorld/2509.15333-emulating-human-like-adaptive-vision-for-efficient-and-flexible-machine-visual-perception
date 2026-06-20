@@ -7,7 +7,7 @@
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
+#   - Data and models are already downloaded (run scripts/download.sh on a networked node first)
 #   - Working directory is /home/user
 #
 # This is the "gold standard" reproduction — 
@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-bash scripts/download.sh
 python -m method.train_adaptive \
   --epochs 150 \
   --train-samples 50000 \

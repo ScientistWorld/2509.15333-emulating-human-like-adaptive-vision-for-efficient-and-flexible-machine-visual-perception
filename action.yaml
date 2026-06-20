@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
-milestone: core_claim
-notes: ""
+action: submit
+gpus: 0
+test: true
+milestone: method_runs
+notes: "CPU verification job: export per-sample predictions from the trained AdaptiveNN checkpoint and rerun the hardened independent evaluator."

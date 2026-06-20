@@ -18,3 +18,4 @@ set -e
 cd /home/user
 
 python -m baseline.passive_cnn "$@"
+bash scripts/evaluate.sh --artifacts checkpoints/passive_predictions.json

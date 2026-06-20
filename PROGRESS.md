@@ -9,9 +9,11 @@ The empty/template workspace has been replaced with a scaled reproduction of the
 - An independent evaluator that reads saved JSON artifacts and writes `scoring/scores.json`.
 - Idempotent MNIST download, method, baseline, evaluation, and reproduction scripts.
 
+The official public repository at `https://github.com/LeapLabTHU/AdaptiveNN` was checked during final audit. It provides the full ImageNet-oriented PPO/DeiT implementation; this workspace keeps a compact, self-contained visual-search reproduction so the gym remains runnable within the available budget while preserving the paper's active-perception computation.
+
 ## Results
 
-The fresh post-audit job completed end-to-end and supports `core_claim_plus` on the scaled visual-search benchmark. This is the trusted reported artifact: the supervised fixation stabilizer is disabled, and fixation learning uses task-loss differential rewards with a learned value baseline. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation checkpoint was selected from epoch 149 and reached:
+The fresh post-audit job completed end-to-end and produced strong scaled visual-search results. The supervised fixation stabilizer was disabled, and fixation learning used task-loss differential rewards with a learned value baseline. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation checkpoint was selected from epoch 149 and reached:
 
 - 1 requested digit: 0.957 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
 - 2 requested digits: 0.888 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
@@ -20,7 +22,7 @@ The fresh post-audit job completed end-to-end and supports `core_claim_plus` on 
 
 The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint, which is the core efficiency claim.
 
-`python validate.py --compare` passes: `eval/` and `data/` do not import from `method/`, the evaluator reads method outputs rather than regenerating experiments, and `scoring/scores.json` mirrors the reference experiment structure.
+`python validate.py --compare` passed for the old metric artifact, but a final audit found that the evaluator trusted method-reported aggregate metrics. The evaluator has now been hardened to require per-sample prediction records and recompute success rates from the deterministic validation data. The next submitted CPU job regenerates `checkpoints/adaptive_predictions.json` from the saved checkpoint and reruns scoring under this stricter contract.
 
 ## Remaining
 
@@ -52,8 +54,11 @@ A continuation audit found that the policy still received a shaped hit/miss targ
 
 The fresh self-rewarding run completed successfully in job `4e7e635e-c40` with exit code 0. The final evaluated artifact writes `checkpoints/adaptive_predictions.json` and `scoring/scores.json`; these are the current reported scores.
 
+Final audit on 2026-06-20 found and fixed a gym-quality issue: `eval/` previously copied method-reported metrics. The new artifact format stores validation indices, predicted cells, and fixation cells; `eval/` reconstructs labels via `data/visual_search.py` and computes success, pixel fraction, and average fixations independently.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction uses 50k training scenes, 5k validation scenes, batch size 128, and 150 epochs to fit the scheduler window.
 - The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, differential task-loss rewards, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.
+- The current scored artifact uses a fixed five-fixation budget for all samples. It reports the observation cost constraint, but does not separately score the paper's adaptive early-termination behavior.

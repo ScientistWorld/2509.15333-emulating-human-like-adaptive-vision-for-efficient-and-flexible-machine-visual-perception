@@ -91,6 +91,7 @@ class VisualSearchDataset(Dataset):
                 target_mask[int(digit)] = 1.0
 
         return {
+            "index": torch.tensor(index, dtype=torch.long),
             "image": image,
             "target_mask": target_mask,
             "digit_cells": digit_cells,
