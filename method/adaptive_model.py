@@ -6,7 +6,6 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 from torch.distributions import Categorical
-from data.search_metrics import exact_success, target_cell_loss, target_cell_loss_per_sample
 
 
 class ConvEncoder(nn.Module):
@@ -74,7 +73,7 @@ class AdaptiveSearchNet(nn.Module):
         self.cell_pos = nn.Embedding(self.num_cells, hidden)
         self.state_update = nn.GRUCell(hidden, hidden)
         self.policy_cell = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1))
-        self.value = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1), nn.Softplus())
+        self.value = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1))
         self.head = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 10 * self.num_cells))
         self.cell_digit_head = nn.Sequential(nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 10))
 

@@ -47,8 +47,10 @@ The 150-epoch run reached a best overall validation success of 0.878 at epoch 14
 
 Review after reactivation found that the training loop still contained a direct supervised fixation-policy stabilizer. That term is now optional and disabled by default; the next submitted job retrains the same AdaptiveNN architecture using representation learning, self-rewarding policy-gradient returns, and the learned value baseline as the active fixation-learning signal.
 
+A continuation audit found that the policy still received a shaped hit/miss target-cell reward. This has been replaced with the paper's self-rewarding signal: differential rewards computed from the task loss at each fixation step, with a learned value baseline and normalized policy-gradient returns. The optional supervised policy target remains available only behind a non-default flag for ablations and is not used by `scripts/run.sh` or `scripts/reproduce.sh`.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction uses 50k training scenes, 5k validation scenes, batch size 128, and 150 epochs to fit the scheduler window.
-- The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
+- The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, differential task-loss rewards, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.

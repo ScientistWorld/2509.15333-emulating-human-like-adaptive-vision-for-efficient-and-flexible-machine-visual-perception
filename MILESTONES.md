@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -20,3 +20,7 @@
 ### [2026-06-20 10:20] - core_claim_plus
 - Audited the implementation for reproduction integrity.
 - Disabled the optional supervised fixation-policy stabilizer by default and prepared a fresh run driven by self-rewarding policy-gradient training.
+
+### [2026-06-20 10:45] - core_claim
+- Continuation audit reset the trusted milestone to `core_claim` pending a fresh post-fix run.
+- Replaced hand-shaped target-hit rewards with differential task-loss rewards matching the paper's self-rewarding RL objective.

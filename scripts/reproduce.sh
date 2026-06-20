@@ -24,6 +24,7 @@ python -m method.train_adaptive \
   --train-samples 50000 \
   --val-samples 5000 \
   --batch-size 128 \
+  --policy-target-weight 0.0 \
   --output checkpoints/adaptive_visual_search.pt \
   --predictions checkpoints/adaptive_predictions.json
 bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions.json

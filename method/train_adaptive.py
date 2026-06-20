@@ -52,18 +52,6 @@ def clone_state_dict(model: AdaptiveSearchNet) -> dict[str, torch.Tensor]:
     return {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
 
 
-def selected_target_reward(cells: list[torch.Tensor], digit_cells: torch.Tensor, target_mask: torch.Tensor) -> list[torch.Tensor]:
-    rewards: list[torch.Tensor] = []
-    seen = torch.zeros_like(target_mask, dtype=torch.bool)
-    requested = target_mask > 0.5
-    for cell in cells:
-        hit_digits = (digit_cells == cell[:, None]) & requested & (~seen)
-        hit = hit_digits.any(dim=1)
-        seen = seen | hit_digits
-        rewards.append(hit.float() - 0.05 * (~hit).float())
-    return rewards
-
-
 def target_policy_loss(
     policy_logits: list[torch.Tensor],
     sampled_cells: list[torch.Tensor],
@@ -132,17 +120,21 @@ def train() -> None:
                 for logits in out["logits_steps"][:-1]
             ]).mean()
 
-            rewards = selected_target_reward(out["cells"], cells, mask)
-            prev = per_sample_step_losses[0].detach()
-            for step_idx, loss_t in enumerate(per_sample_step_losses.detach()):
-                rewards[step_idx] = rewards[step_idx] + 0.25 * (prev - loss_t)
-                prev = loss_t
+            step_rewards = -per_sample_step_losses.detach() / len(out["logits_steps"])
+            differential_rewards = []
+            prev_reward = torch.zeros_like(step_rewards[0])
+            for reward_t in step_rewards:
+                differential_rewards.append(reward_t - prev_reward)
+                prev_reward = reward_t
             returns = []
             running = torch.zeros(image.shape[0], device=device)
-            for reward in reversed(rewards):
+            for reward in reversed(differential_rewards):
                 running = reward + 0.9 * running
                 returns.append(running)
             returns = list(reversed(returns))
+            returns_tensor = torch.stack(returns)
+            returns_tensor = (returns_tensor - returns_tensor.mean()) / returns_tensor.std().clamp_min(1e-6)
+            returns = list(returns_tensor.unbind(0))
             policy_loss = torch.stack([
                 -(ret - val.detach()) * logp - 0.01 * ent
                 for ret, val, logp, ent in zip(returns, out["values"], out["log_probs"], out["entropies"])
@@ -151,7 +143,10 @@ def train() -> None:
                 torch.nn.functional.smooth_l1_loss(val, ret)
                 for ret, val in zip(returns, out["values"])
             ]).mean()
-            policy_target = target_policy_loss(out["policy_logits_steps"], out["cells"], cells, mask)
+            if args.policy_target_weight:
+                policy_target = target_policy_loss(out["policy_logits_steps"], out["cells"], cells, mask)
+            else:
+                policy_target = torch.zeros((), device=device)
             loss = (
                 rep_loss
                 + 2.0 * reg_loss
