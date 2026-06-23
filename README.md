@@ -216,4 +216,4 @@ Run `scripts/evaluate.sh` after a method writes a prediction artifact in the exp
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

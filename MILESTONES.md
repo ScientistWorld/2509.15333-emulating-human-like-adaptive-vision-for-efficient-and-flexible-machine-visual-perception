@@ -23,4 +23,4 @@
 - These numbers are expected to be recovered by the next CPU verification job from the saved checkpoint using independently recomputed labels and metrics.
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
