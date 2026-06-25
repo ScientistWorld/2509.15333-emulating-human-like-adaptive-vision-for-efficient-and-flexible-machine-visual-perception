@@ -56,4 +56,4 @@
 - The third continuation improved overall success only slightly and selected an early-run checkpoint, so further same-setting continuation is not an efficient use of budget.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core visual-search claim is reproduced across all four target-count settings with the independent evaluator, the observation-budget constraint is measured, and additional same-setting continuations are plateauing. Higher milestones would require implementing and running secondary paper tasks beyond the narrowed visual-search gym.
+- Completed at milestone `core_claim_plus`.
