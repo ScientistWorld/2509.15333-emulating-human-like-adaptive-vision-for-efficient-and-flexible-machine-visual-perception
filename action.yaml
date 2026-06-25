@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Continue training from the second improved AdaptiveNN checkpoint for another 60 epochs at 2.5e-5 learning rate, then evaluate the third continued artifact with the hardened visual-search evaluator."
+notes: "Reproduced the visual-search core claim across all four target-count settings with independent evaluation and measured observation-budget constraint; final same-setting continuation plateaued."

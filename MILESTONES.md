@@ -49,5 +49,11 @@
 - Improved reproduced visual-search success rates to 0.970, 0.911, 0.882, and 0.777 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
 - The method remains a narrowed visual-search reproduction rather than secondary paper-task coverage, so the milestone stays `core_claim_plus`.
 
+### [2026-06-25 04:08] - core_claim_plus
+- GPU continuation job `df7cf75d-968` completed with exit code 0.
+- Continued from `adaptive_visual_search_continued2.pt` for another 60 epochs at 2.5e-5 learning rate and reran the hardened evaluator successfully.
+- Final reproduced visual-search success rates are 0.969, 0.910, 0.885, and 0.784 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
+- The third continuation improved overall success only slightly and selected an early-run checkpoint, so further same-setting continuation is not an efficient use of budget.
+
 ## Stop Justification
-- Not stopping; the next submitted job continues training from the second improved checkpoint to try to narrow the remaining 5-target gap.
+- Stopping at `core_claim_plus`: the core visual-search claim is reproduced across all four target-count settings with the independent evaluator, the observation-budget constraint is measured, and additional same-setting continuations are plateauing. Higher milestones would require implementing and running secondary paper tasks beyond the narrowed visual-search gym.
