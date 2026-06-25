@@ -1,6 +1,5 @@
-# Run the split evaluation on compute.
-# Once this file is read, the scheduler will execute scripts/run.sh.
-action: submit
+# Split evaluation complete.
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved visual-search prediction artifacts; populate split score files."
+notes: "Even/odd deterministic validation split; 24 train metrics and 24 test metrics for adaptive_nn; success gaps within +/-0.013 and max metric gap 0.016; observation-budget metrics are fixed because the final artifact uses five unique fixations; residual public-generator leakage caveat remains in DESIGN_NOTES.md."
