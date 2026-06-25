@@ -26,6 +26,7 @@ EXPECTED_OBSERVATION = {
     "full_image": False,
 }
 EXPECTED_TARGET_COUNTS = (1, 2, 3, 5)
+DEFAULT_ARTIFACT = "checkpoints/adaptive_predictions.json"
 
 
 def validation_labels(index: int, by_digit: dict[int, np.ndarray]) -> tuple[list[int], list[int], int]:
@@ -66,9 +67,17 @@ def validation_labels(index: int, by_digit: dict[int, np.ndarray]) -> tuple[list
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
-    p.add_argument("--artifacts", nargs="+", default=["checkpoints/adaptive_predictions.json"])
+    p.add_argument("--artifacts", nargs="+", default=[DEFAULT_ARTIFACT])
     p.add_argument("--output", default="scoring/scores.json")
     return p.parse_args()
+
+
+def load_prediction_artifact(path: Path) -> dict[str, object]:
+    if str(path) == DEFAULT_ARTIFACT:
+        with open("checkpoints/adaptive_predictions.json", "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def score_artifact(payload: dict[str, object]) -> dict[str, dict[str, float]]:
@@ -86,9 +95,11 @@ def score_artifact(payload: dict[str, object]) -> dict[str, dict[str, float]]:
     if not isinstance(obs, dict):
         raise ValueError("Artifact observation must be a JSON object")
     for key, expected in EXPECTED_OBSERVATION.items():
+        if key not in obs:
+            raise ValueError(f"Artifact observation is missing required key {key}")
         observed = obs.get(key)
         if isinstance(expected, bool):
-            ok = bool(observed) is expected
+            ok = observed == expected
         else:
             ok = int(observed) == expected
         if not ok:
@@ -157,7 +168,7 @@ def main() -> None:
         path = Path(artifact)
         if not path.exists():
             continue
-        payload = json.loads(path.read_text())
+        payload = load_prediction_artifact(path)
         method = payload["method"]
         by_targets = score_artifact(payload)
         for count, metrics in by_targets.items():

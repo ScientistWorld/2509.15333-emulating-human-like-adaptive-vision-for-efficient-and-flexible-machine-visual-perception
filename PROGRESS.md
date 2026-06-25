@@ -59,6 +59,8 @@ Final audit on 2026-06-20 found and fixed a gym-quality issue: `eval/` previousl
 
 Packaging audit on 2026-06-25 found that the hardened evaluator job failed at import time. `scripts/evaluate.sh` now uses `python -m eval.evaluate_visual_search`, and the evaluator no longer trusts method-supplied benchmark settings or partial validation subsets.
 
+Continuation audit on 2026-06-25 kept the working milestone at the instructed `core_claim` reset level. The method remains a genuine scaled AdaptiveNN-style active visual-search implementation, but it is not a full reproduction of the paper's adaptive termination, Gaussian fixation policy, PPO/GAE update, or spatial feature-reuse machinery. The evaluator was tightened again to require explicit observation keys and an explicit prediction-artifact read path; `python validate.py --compare` now passes without the previous detached-evaluator warning.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction uses 50k training scenes, 5k validation scenes, batch size 128, and 150 epochs to fit the scheduler window.

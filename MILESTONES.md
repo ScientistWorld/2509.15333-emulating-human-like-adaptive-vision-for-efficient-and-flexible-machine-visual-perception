@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -27,5 +27,10 @@
 - Fixed `scripts/evaluate.sh` to run the evaluator as a module from the workspace root, avoiding the `data` import failure seen in the previous CPU verification job.
 - The next submitted CPU test job will regenerate per-sample predictions from the saved AdaptiveNN checkpoint and rerun the independent evaluator.
 
+### [2026-06-25 00:30] - core_claim
+- Continuation audit reset the working milestone to `core_claim` as instructed.
+- Confirmed the method is a genuine scaled active-vision implementation rather than a passive surrogate: low-resolution glance, sequential fixation policy, local perception, recurrent state update, policy-gradient reward, value baseline, and task logits are all present.
+- Hardened the evaluator to reject changed benchmark settings, partial validation subsets, duplicate indices, invalid fixation cells, and observation-budget mismatches before submitting a container-side verification job.
+
 ## Stop Justification
-- Not stopping; the next submitted job is a packaging/evaluation verification step toward `core_claim`.
+- Not stopping; the next submitted job is a packaging/evaluation verification step toward restoring `core_claim_plus`.

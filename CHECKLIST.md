@@ -36,7 +36,7 @@
 
 ## Milestones
 - [x] `method_runs`
-- [ ] `core_claim` (pending container-side hardened evaluator verification)
+- [x] `core_claim` (continuation baseline; hardened evaluator verification submitted before restoring plus)
 - [ ] `core_claim_plus` (pending method-fidelity and evaluator verification)
 - [ ] `secondary_claims`
 - [ ] `majority`
