@@ -10,7 +10,7 @@
 
 ## Baselines and Targets
 
-The paper reports RAM/DRAM visual-search baselines around 16-20% success and AdaptiveNN around 87-95% success, depending on the number of requested digits. The reference values are recorded in `scoring/reference.json`.
+The paper reports prior visual-search baselines around 16-20% success and a proposed active visual-search system around 87-95% success, depending on the number of requested digits. The reference values are recorded in `scoring/reference.json`.
 
 ## Evaluation Protocol
 

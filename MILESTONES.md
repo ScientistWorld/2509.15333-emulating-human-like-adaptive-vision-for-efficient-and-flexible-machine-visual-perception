@@ -58,7 +58,12 @@
 ### [2026-06-25 04:33] - core_claim_plus
 - Added export-time value-based adaptive stopping on top of the learned value network, while retaining fixed-budget export for comparison.
 - Tightened the standard evaluator to report target recall, target-fixation coverage, and duplicate-fixation fraction in addition to success and observation cost.
-- The next CPU verification job sweeps several value thresholds from the best checkpoint and scores both fixed and adaptively stopped artifacts.
+- Final gym scoring remains on the verified fixed five-fixation artifact; value-based stopping support is available in code but is not claimed as a scored result.
+
+### [2026-06-25 04:38] - core_claim_plus
+- Final verification regenerated `scoring/scores.json` from `checkpoints/adaptive_predictions_continued3.json`, adding all rubric metrics defined in `scoring/reference.json`.
+- Confirmed `python3 validate.py --compare` passes, download URLs return HTTP 200, and `eval/` plus `data/` do not import from `method/`.
+- Cleaned method-agnostic documentation and removed stale pending-job language. The verified milestone remains `core_claim_plus`.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

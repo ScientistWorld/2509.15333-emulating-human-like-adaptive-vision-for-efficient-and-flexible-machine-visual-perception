@@ -1,1 +1,1 @@
-"""Dataset utilities for the AdaptiveNN visual-search reproduction."""
+"""Dataset utilities for the visual-search benchmark."""

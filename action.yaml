@@ -1,6 +1,3 @@
-# CPU verification for value-based adaptive stopping artifacts.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Export fixed-budget and value-stopped AdaptiveNN artifacts from the best checkpoint, then run standard plus train/test evaluators."
+notes: "Final verification passed; workspace is ready as a core_claim_plus visual-search research gym."

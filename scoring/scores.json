@@ -4,8 +4,11 @@
       "results": {
         "adaptive_nn": {
           "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.9692186266771902
+          "success_rate": 0.9692186266771902,
+          "target_fixation_coverage": 0.8034727703235991,
+          "target_recall": 0.9692186266771902
         }
       }
     },
@@ -13,8 +16,11 @@
       "results": {
         "adaptive_nn": {
           "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.9096934548467275
+          "success_rate": 0.9096934548467275,
+          "target_fixation_coverage": 0.703811101905551,
+          "target_recall": 0.9540182270091135
         }
       }
     },
@@ -22,8 +28,11 @@
       "results": {
         "adaptive_nn": {
           "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.8850931677018633
+          "success_rate": 0.8850931677018633,
+          "target_fixation_coverage": 0.6793478260869565,
+          "target_recall": 0.9578157349896481
         }
       }
     },
@@ -31,8 +40,11 @@
       "results": {
         "adaptive_nn": {
           "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
           "pixel_fraction": 0.11328125,
-          "success_rate": 0.7835218093699515
+          "success_rate": 0.7835218093699515,
+          "target_fixation_coverage": 0.6502423263327949,
+          "target_recall": 0.9507269789983845
         }
       }
     }
