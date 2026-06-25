@@ -22,12 +22,12 @@ The fresh post-audit training job completed end-to-end and produced strong scale
 
 The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint for this narrowed visual-search claim.
 
-`python validate.py --compare` passes on the current `scoring/scores.json`. The current scored artifact is `checkpoints/adaptive_predictions_continued.json`, produced by continuing the verified AdaptiveNN checkpoint for 60 more epochs. It improved every visual-search setting under the hardened evaluator:
+`python validate.py --compare` passes on the current `scoring/scores.json`. The current scored artifact is `checkpoints/adaptive_predictions_continued2.json`, produced by continuing the verified AdaptiveNN checkpoint twice. It improved every visual-search setting under the hardened evaluator:
 
-- 1 requested digit: 0.966 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
-- 2 requested digits: 0.901 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
-- 3 requested digits: 0.877 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
-- 5 requested digits: 0.763 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
+- 1 requested digit: 0.970 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
+- 2 requested digits: 0.911 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
+- 3 requested digits: 0.882 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
+- 5 requested digits: 0.777 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
 
 ## Remaining
 
@@ -70,7 +70,9 @@ CPU verification job `e2140975-40f` completed successfully. It exported predicti
 
 GPU continuation job `8850599f-6f0` completed successfully. It resumed from the verified checkpoint, selected the best continued state, wrote `checkpoints/adaptive_visual_search_continued.pt` and `checkpoints/adaptive_predictions_continued.json`, and passed `python validate.py --compare`. The reproduced scores improved to 0.966, 0.901, 0.877, and 0.763 success for 1, 2, 3, and 5 requested digits respectively, all under the same fixed 0.113 pixel fraction and 5-fixation observation constraint.
 
-To use remaining budget productively, the next job resumes from `checkpoints/adaptive_visual_search_continued.pt` for 60 more epochs at a smaller learning rate and writes a separate second-continuation artifact.
+GPU continuation job `97e030ac-1c2` completed successfully. It resumed from `checkpoints/adaptive_visual_search_continued.pt`, selected the best second continued state, wrote `checkpoints/adaptive_visual_search_continued2.pt` and `checkpoints/adaptive_predictions_continued2.json`, and passed `python validate.py --compare`. The reproduced scores improved again to 0.970, 0.911, 0.882, and 0.777 success for 1, 2, 3, and 5 requested digits respectively, all under the same fixed 0.113 pixel fraction and 5-fixation observation constraint.
+
+To use remaining budget productively, the next job resumes from `checkpoints/adaptive_visual_search_continued2.pt` for 60 more epochs at a smaller learning rate and writes a separate third-continuation artifact.
 
 ## Deviations from Paper
 

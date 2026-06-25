@@ -43,5 +43,11 @@
 - Improved reproduced visual-search success rates to 0.966, 0.901, 0.877, and 0.763 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
 - The validation curve still improved late in the run, so the next job continues from the improved checkpoint at a smaller learning rate.
 
+### [2026-06-25 02:21] - core_claim_plus
+- GPU continuation job `97e030ac-1c2` completed with exit code 0.
+- Continued from `adaptive_visual_search_continued.pt` for another 60 epochs at a smaller learning rate and reran the hardened evaluator successfully.
+- Improved reproduced visual-search success rates to 0.970, 0.911, 0.882, and 0.777 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
+- The method remains a narrowed visual-search reproduction rather than secondary paper-task coverage, so the milestone stays `core_claim_plus`.
+
 ## Stop Justification
-- Not stopping; the next submitted job continues training from the improved checkpoint to try to narrow the remaining 5-target gap.
+- Not stopping; the next submitted job continues training from the second improved checkpoint to try to narrow the remaining 5-target gap.
