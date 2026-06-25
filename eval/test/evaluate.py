@@ -164,6 +164,8 @@ def score_artifact(payload: dict[str, object], slice_indices: Iterable[int]) -> 
     successes_by_count: dict[int, list[float]] = {count: [] for count in EXPECTED_TARGET_COUNTS}
     recall_by_count: dict[int, list[float]] = {count: [] for count in EXPECTED_TARGET_COUNTS}
     fixation_counts: list[int] = []
+    target_fixation_coverages: dict[int, list[float]] = {count: [] for count in EXPECTED_TARGET_COUNTS}
+    duplicate_fixation_fractions: dict[int, list[float]] = {count: [] for count in EXPECTED_TARGET_COUNTS}
     for record in sorted(records, key=lambda item: int(item["index"])):
         index = int(record["index"])
         if index not in allowed:
@@ -176,19 +178,27 @@ def score_artifact(payload: dict[str, object], slice_indices: Iterable[int]) -> 
             raise ValueError(f"Record {index} contains a predicted cell outside the benchmark grid")
 
         fixation_cells = [int(cell) for cell in record.get("fixation_cells", [])]
-        if len(fixation_cells) != EXPECTED_OBSERVATION["max_fixations"]:
-            raise ValueError(f"Record {index} must contain exactly {EXPECTED_OBSERVATION['max_fixations']} fixations")
+        if len(fixation_cells) > EXPECTED_OBSERVATION["max_fixations"]:
+            raise ValueError(f"Record {index} exceeds the {EXPECTED_OBSERVATION['max_fixations']} fixation budget")
         if any(cell < 0 or cell >= EXPECTED_CONFIG["grid_size"] ** 2 for cell in fixation_cells):
             raise ValueError(f"Record {index} contains a fixation outside the benchmark grid")
 
         target_mask, true_cells, target_count = validation_labels(index, by_digit)
         requested_digits = [digit for digit, flag in enumerate(target_mask) if flag]
+        requested_cells = {int(true_cells[digit]) for digit in requested_digits}
+        visited_cells = set(fixation_cells)
         correct_targets = [
             float(pred_cells[digit] == int(true_cells[digit])) for digit in requested_digits
         ]
         success = float(all(correct_targets))
         successes_by_count[target_count].append(success)
         recall_by_count[target_count].append(float(sum(correct_targets) / len(correct_targets)))
+        target_fixation_coverages[target_count].append(
+            float(len(requested_cells & visited_cells) / len(requested_cells))
+        )
+        duplicate_fixation_fractions[target_count].append(
+            float(1.0 - (len(visited_cells) / len(fixation_cells))) if fixation_cells else 0.0
+        )
         fixation_counts.append(len(fixation_cells))
 
     missing_counts = [count for count, values in successes_by_count.items() if not values]
@@ -212,8 +222,14 @@ def score_artifact(payload: dict[str, object], slice_indices: Iterable[int]) -> 
         str(count): {
             "success_rate": float(sum(successes_by_count[count]) / len(successes_by_count[count])),
             "target_recall": float(sum(recall_by_count[count]) / len(recall_by_count[count])),
+            "target_fixation_coverage": float(
+                sum(target_fixation_coverages[count]) / len(target_fixation_coverages[count])
+            ),
             "pixel_fraction": pixel_fraction,
             "avg_fixations": avg_fixations,
+            "duplicate_fixation_fraction": float(
+                sum(duplicate_fixation_fractions[count]) / len(duplicate_fixation_fractions[count])
+            ),
         }
         for count in EXPECTED_TARGET_COUNTS
     }

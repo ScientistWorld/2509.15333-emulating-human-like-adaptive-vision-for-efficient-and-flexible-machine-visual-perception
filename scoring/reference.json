@@ -5,10 +5,12 @@
       "weight": 0.25,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
+        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
+        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
       },
       "results": {
         "ram": {"type": "baseline", "success_rate": 0.164},
@@ -21,10 +23,12 @@
       "weight": 0.25,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
+        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
+        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
       },
       "results": {
         "dram": {"type": "baseline", "success_rate": 0.196},
@@ -36,10 +40,12 @@
       "weight": 0.25,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
+        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
+        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
       },
       "results": {
         "dram": {"type": "baseline", "success_rate": 0.191},
@@ -51,10 +57,12 @@
       "weight": 0.25,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
+        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
+        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
+        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
+        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
       },
       "results": {
         "dram": {"type": "baseline", "success_rate": 0.189},
