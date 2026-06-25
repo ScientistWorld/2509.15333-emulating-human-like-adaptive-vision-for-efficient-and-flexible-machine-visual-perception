@@ -6,6 +6,7 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
         "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
         "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
       },
@@ -21,6 +22,7 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
         "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
         "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
       },
@@ -35,6 +37,7 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
         "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
         "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
       },
@@ -49,6 +52,7 @@
       "primary_metric": "success_rate",
       "metrics": {
         "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress without using paper-number agreement."},
         "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4},
         "avg_fixations": {"higher_is_better": false, "coefficient": -0.2}
       },
