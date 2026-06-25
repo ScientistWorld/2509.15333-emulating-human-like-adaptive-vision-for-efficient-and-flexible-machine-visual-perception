@@ -8,7 +8,8 @@
 
 set -e
 
-cd /home/user
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${repo_root}"
 
 mkdir -p data/downloads/mnist/raw
 base_url="https://storage.googleapis.com/cvdf-datasets/mnist"
