@@ -36,8 +36,8 @@
 
 ## Milestones
 - [x] `method_runs`
-- [x] `core_claim` (continuation baseline; hardened evaluator verification submitted before restoring plus)
-- [ ] `core_claim_plus` (pending method-fidelity and evaluator verification)
+- [x] `core_claim` (continuation baseline; hardened evaluator verified)
+- [x] `core_claim_plus` (all four visual-search target-count settings verified by hardened evaluator)
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

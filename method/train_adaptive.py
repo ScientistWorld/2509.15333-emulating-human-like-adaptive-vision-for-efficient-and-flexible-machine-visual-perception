@@ -40,7 +40,7 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     p.add_argument("--seed", type=int, default=7)
-    p.add_argument("--resume", default="", help="Checkpoint to load for eval-only prediction export.")
+    p.add_argument("--resume", default="", help="Checkpoint to load before eval-only export or continued training.")
     p.add_argument("--eval-only", action="store_true", help="Load --resume and export predictions without training.")
     return p.parse_args()
 
@@ -52,6 +52,15 @@ def make_loader(split: str, length: int, cfg: SearchConfig, batch_size: int, shu
 
 def clone_state_dict(model: AdaptiveSearchNet) -> dict[str, torch.Tensor]:
     return {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+
+
+def load_model_checkpoint(model: AdaptiveSearchNet, checkpoint_path: str) -> None:
+    try:
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    except TypeError:
+        checkpoint = torch.load(checkpoint_path, map_location="cpu")
+    state = checkpoint.get("model", checkpoint)
+    model.load_state_dict(state)
 
 
 def target_policy_loss(
@@ -93,15 +102,11 @@ def train() -> None:
         max_fixations=args.max_fixations,
         glance_size=args.glance_size,
     ).to(device)
+    if args.resume:
+        load_model_checkpoint(model, args.resume)
     if args.eval_only:
         if not args.resume:
             raise ValueError("--eval-only requires --resume")
-        try:
-            checkpoint = torch.load(args.resume, map_location="cpu", weights_only=False)
-        except TypeError:
-            checkpoint = torch.load(args.resume, map_location="cpu")
-        state = checkpoint.get("model", checkpoint)
-        model.load_state_dict(state)
         write_predictions(model, val_loader, device, args)
         return
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -110,6 +115,10 @@ def train() -> None:
     best_metrics: dict[str, object] | None = None
     best_epoch = 0
     best_success = -1.0
+    if args.resume:
+        best_metrics = evaluate_model(model, val_loader, device, args)
+        best_success = best_metrics["val_success_rate"]
+        print(json.dumps({"epoch": 0, "resume": args.resume, **best_metrics}), flush=True)
 
     for epoch in range(args.epochs):
         model.train()

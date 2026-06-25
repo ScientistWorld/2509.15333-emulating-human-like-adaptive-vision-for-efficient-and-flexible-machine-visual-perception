@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -32,5 +32,10 @@
 - Confirmed the method is a genuine scaled active-vision implementation rather than a passive surrogate: low-resolution glance, sequential fixation policy, local perception, recurrent state update, policy-gradient reward, value baseline, and task logits are all present.
 - Hardened the evaluator to reject changed benchmark settings, partial validation subsets, duplicate indices, invalid fixation cells, and observation-budget mismatches before submitting a container-side verification job.
 
+### [2026-06-25 00:45] - core_claim_plus
+- CPU verification job `e2140975-40f` completed with exit code 0.
+- The hardened evaluator regenerated per-sample predictions from the saved AdaptiveNN checkpoint, recomputed all four visual-search target-count experiments, and `python validate.py --compare` passed.
+- Restored `core_claim_plus` for the narrowed visual-search reproduction: 1, 2, 3, and 5 requested digit settings all exceed the paper's RAM/DRAM baselines while using 0.113 pixel fraction and 5 fixations.
+
 ## Stop Justification
-- Not stopping; the next submitted job is a packaging/evaluation verification step toward restoring `core_claim_plus`.
+- Not stopping; the next submitted job continues training from the verified checkpoint to try to narrow the remaining 5-target gap.

@@ -61,6 +61,10 @@ Packaging audit on 2026-06-25 found that the hardened evaluator job failed at im
 
 Continuation audit on 2026-06-25 kept the working milestone at the instructed `core_claim` reset level. The method remains a genuine scaled AdaptiveNN-style active visual-search implementation, but it is not a full reproduction of the paper's adaptive termination, Gaussian fixation policy, PPO/GAE update, or spatial feature-reuse machinery. The evaluator was tightened again to require explicit observation keys and an explicit prediction-artifact read path; `python validate.py --compare` now passes without the previous detached-evaluator warning.
 
+CPU verification job `e2140975-40f` completed successfully. It exported predictions from `checkpoints/adaptive_visual_search.pt`, reran the fixed-config hardened evaluator, and passed `python validate.py --compare`. The verified scores are 0.957, 0.887, 0.866, and 0.742 success for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations. This restores the narrowed visual-search milestone to `core_claim_plus`.
+
+To use remaining budget productively, the training script now supports loading a checkpoint for continued training. The next job resumes from the verified checkpoint for 60 epochs at lower learning rate and writes separate continued artifacts.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction uses 50k training scenes, 5k validation scenes, batch size 128, and 150 epochs to fit the scheduler window.
