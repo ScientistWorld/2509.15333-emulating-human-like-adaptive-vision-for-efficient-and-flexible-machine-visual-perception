@@ -26,4 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/evaluate_visual_search.py "$@"
+python -m eval.evaluate_visual_search "$@"

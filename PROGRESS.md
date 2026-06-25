@@ -13,19 +13,20 @@ The official public repository at `https://github.com/LeapLabTHU/AdaptiveNN` was
 
 ## Results
 
-The fresh post-audit job completed end-to-end and produced strong scaled visual-search results. The supervised fixation stabilizer was disabled, and fixation learning used task-loss differential rewards with a learned value baseline. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation checkpoint was selected from epoch 149 and reached:
+The fresh post-audit training job completed end-to-end and produced strong scaled visual-search results. The supervised fixation stabilizer was disabled, and fixation learning used task-loss differential rewards with a learned value baseline. With 50k generated training scenes, 5k validation scenes, and 150 epochs, the best-validation checkpoint was selected from epoch 149 and reached the following provisional scores from the saved prediction artifact:
 
 - 1 requested digit: 0.957 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
 - 2 requested digits: 0.888 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
 - 3 requested digits: 0.866 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
 - 5 requested digits: 0.742 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
 
-The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint, which is the core efficiency claim.
+The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint for this narrowed visual-search claim.
 
-`python validate.py --compare` passed for the old metric artifact, but a final audit found that the evaluator trusted method-reported aggregate metrics. The evaluator has now been hardened to require per-sample prediction records and recompute success rates from the deterministic validation data. The next submitted CPU job regenerates `checkpoints/adaptive_predictions.json` from the saved checkpoint and reruns scoring under this stricter contract.
+`python validate.py --compare` passes on the current `scoring/scores.json`, but the last CPU verification job failed before scoring because `scripts/evaluate.sh` launched the evaluator as a file and hid the workspace root from `sys.path`. The evaluator has now been hardened to require one record for every validation index, reject benchmark config changes, validate the observation budget, and recompute success rates from the fixed deterministic validation split. The next submitted CPU job regenerates `checkpoints/adaptive_predictions.json` from the saved checkpoint and reruns scoring under this stricter contract inside the container.
 
 ## Remaining
 
+- Complete the submitted CPU verification job for the hardened evaluator before promoting the milestone above `method_runs`.
 - Optionally add the passive CNN baseline artifact once more compute is available.
 - Reproduce secondary paper tasks beyond visual search if budget allows.
 - Close the remaining 5-target gap by training closer to the paper scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs.
@@ -54,7 +55,9 @@ A continuation audit found that the policy still received a shaped hit/miss targ
 
 The fresh self-rewarding run completed successfully in job `4e7e635e-c40` with exit code 0. The final evaluated artifact writes `checkpoints/adaptive_predictions.json` and `scoring/scores.json`; these are the current reported scores.
 
-Final audit on 2026-06-20 found and fixed a gym-quality issue: `eval/` previously copied method-reported metrics. The new artifact format stores validation indices, predicted cells, and fixation cells; `eval/` reconstructs labels via `data/visual_search.py` and computes success, pixel fraction, and average fixations independently.
+Final audit on 2026-06-20 found and fixed a gym-quality issue: `eval/` previously copied method-reported metrics. The new artifact format stores validation indices, predicted cells, and fixation cells; `eval/` reconstructs deterministic validation labels from the fixed benchmark seed and MNIST labels, then computes success, pixel fraction, and average fixations independently.
+
+Packaging audit on 2026-06-25 found that the hardened evaluator job failed at import time. `scripts/evaluate.sh` now uses `python -m eval.evaluate_visual_search`, and the evaluator no longer trusts method-supplied benchmark settings or partial validation subsets.
 
 ## Deviations from Paper
 

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU verification job: export per-sample predictions from the trained AdaptiveNN checkpoint and rerun the hardened independent evaluator."
+notes: "CPU verification job after evaluator hardening: export per-sample predictions from the saved AdaptiveNN checkpoint, rerun fixed-config scoring, and validate comparison output."

@@ -22,5 +22,10 @@
 - Current reproduced success rates are 0.957, 0.888, 0.866, and 0.742 respectively, versus paper AdaptiveNN references of 0.952, 0.933, 0.907, and 0.870.
 - These numbers are expected to be recovered by the next CPU verification job from the saved checkpoint using independently recomputed labels and metrics.
 
+### [2026-06-25 00:30] - method_runs
+- Audited method fidelity and kept the current milestone conservative pending a successful container-side hardened evaluation.
+- Fixed `scripts/evaluate.sh` to run the evaluator as a module from the workspace root, avoiding the `data` import failure seen in the previous CPU verification job.
+- The next submitted CPU test job will regenerate per-sample predictions from the saved AdaptiveNN checkpoint and rerun the independent evaluator.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopping; the next submitted job is a packaging/evaluation verification step toward `core_claim`.

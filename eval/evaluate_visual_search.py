@@ -7,9 +7,61 @@ import argparse
 import json
 from pathlib import Path
 
-import torch
+import numpy as np
 
-from data.visual_search import SearchConfig, VisualSearchDataset
+from data.mnist_idx import load_mnist
+
+
+EXPECTED_CONFIG = {
+    "image_size": 224,
+    "digit_size": 28,
+    "grid_size": 8,
+    "seed": 7,
+    "val_samples": 5000,
+}
+EXPECTED_OBSERVATION = {
+    "glance_size": 42,
+    "patch_size": 28,
+    "max_fixations": 5,
+    "full_image": False,
+}
+EXPECTED_TARGET_COUNTS = (1, 2, 3, 5)
+
+
+def validation_labels(index: int, by_digit: dict[int, np.ndarray]) -> tuple[list[int], list[int], int]:
+    """Reconstruct labels for one deterministic validation scene.
+
+    This mirrors the benchmark generator's random choices, but only emits the
+    labels needed for scoring. Image pixels are deliberately irrelevant here.
+    """
+
+    rng = np.random.default_rng(EXPECTED_CONFIG["seed"] + 1_000_000 + int(index))
+    n_digits = int(rng.integers(6, 11))
+    digits = rng.choice(np.arange(10), size=n_digits, replace=False)
+    n_targets = int(rng.choice(np.asarray(EXPECTED_TARGET_COUNTS)))
+    targets = set(int(digit) for digit in rng.choice(digits, size=n_targets, replace=False))
+
+    cell_occ = np.zeros((EXPECTED_CONFIG["grid_size"], EXPECTED_CONFIG["grid_size"]), dtype=bool)
+    digit_cells = [-1 for _ in range(10)]
+    target_mask = [0 for _ in range(10)]
+    stride = EXPECTED_CONFIG["image_size"] // EXPECTED_CONFIG["grid_size"]
+    jitter = max(0, stride - EXPECTED_CONFIG["digit_size"])
+
+    for digit in digits:
+        while True:
+            row = int(rng.integers(0, EXPECTED_CONFIG["grid_size"]))
+            col = int(rng.integers(0, EXPECTED_CONFIG["grid_size"]))
+            if not cell_occ[row, col]:
+                cell_occ[row, col] = True
+                break
+        _sample_id = int(rng.choice(by_digit[int(digit)]))
+        _top = row * stride + int(rng.integers(0, jitter + 1))
+        _left = col * stride + int(rng.integers(0, jitter + 1))
+        digit_cells[int(digit)] = row * EXPECTED_CONFIG["grid_size"] + col
+        if int(digit) in targets:
+            target_mask[int(digit)] = 1
+
+    return target_mask, digit_cells, n_targets
 
 
 def parse_args() -> argparse.Namespace:
@@ -26,47 +78,67 @@ def score_artifact(payload: dict[str, object]) -> dict[str, dict[str, float]]:
     config = payload.get("config", {})
     if not isinstance(config, dict):
         raise ValueError("Artifact config must be a JSON object")
-    image_size = int(config.get("image_size", 224))
-    digit_size = int(config.get("digit_size", 28))
-    grid_size = int(config.get("grid_size", 8))
-    seed = int(config.get("seed", 0))
-    val_samples = int(config.get("val_samples", 0))
-    records = payload["records"]
-    if not isinstance(records, list) or not records:
-        raise ValueError("Artifact records must be a non-empty list")
-    max_index = max(int(record["index"]) for record in records)
-    length = max(val_samples, max_index + 1)
-    ds = VisualSearchDataset(
-        "val",
-        length,
-        SearchConfig(image_size=image_size, digit_size=digit_size, grid_size=grid_size, seed=seed),
-    )
-
-    successes_by_count: dict[int, list[float]] = {1: [], 2: [], 3: [], 5: []}
-    fixation_counts = []
-    for record in records:
-        index = int(record["index"])
-        pred_cells = torch.tensor(record["pred_cells"], dtype=torch.long)
-        if pred_cells.numel() != 10:
-            raise ValueError(f"Record {index} must provide 10 predicted digit cells")
-        sample = ds[index]
-        requested = sample["target_mask"] > 0.5
-        target_count = int(sample["target_count"].item())
-        success = bool((pred_cells[requested] == sample["digit_cells"][requested]).all().item())
-        successes_by_count.setdefault(target_count, []).append(float(success))
-        fixation_counts.append(len(record.get("fixation_cells", [])))
+    for key, expected in EXPECTED_CONFIG.items():
+        if int(config.get(key, -1)) != expected:
+            raise ValueError(f"Artifact config {key}={config.get(key)!r} does not match expected {expected}")
 
     obs = payload.get("observation", {})
     if not isinstance(obs, dict):
         raise ValueError("Artifact observation must be a JSON object")
-    if bool(obs.get("full_image", False)):
-        avg_fixations = 0.0
-        pixel_fraction = 1.0
-    else:
-        avg_fixations = float(sum(fixation_counts) / max(1, len(fixation_counts)))
-        glance_size = float(obs.get("glance_size", 0))
-        patch_size = float(obs.get("patch_size", digit_size))
-        pixel_fraction = float((glance_size**2 + avg_fixations * patch_size**2) / (image_size**2))
+    for key, expected in EXPECTED_OBSERVATION.items():
+        observed = obs.get(key)
+        if isinstance(expected, bool):
+            ok = bool(observed) is expected
+        else:
+            ok = int(observed) == expected
+        if not ok:
+            raise ValueError(f"Artifact observation {key}={observed!r} does not match expected {expected}")
+
+    records = payload["records"]
+    if not isinstance(records, list) or not records:
+        raise ValueError("Artifact records must be a non-empty list")
+    expected_indices = set(range(EXPECTED_CONFIG["val_samples"]))
+    seen_indices = [int(record["index"]) for record in records]
+    if len(seen_indices) != EXPECTED_CONFIG["val_samples"] or set(seen_indices) != expected_indices:
+        raise ValueError("Artifact must contain exactly one record for each validation index 0..4999")
+    if len(seen_indices) != len(set(seen_indices)):
+        raise ValueError("Artifact contains duplicate validation indices")
+
+    _images, labels = load_mnist(train=False)
+    by_digit = {digit: np.flatnonzero(labels == digit) for digit in range(10)}
+
+    successes_by_count: dict[int, list[float]] = {count: [] for count in EXPECTED_TARGET_COUNTS}
+    fixation_counts = []
+    for record in sorted(records, key=lambda item: int(item["index"])):
+        index = int(record["index"])
+        pred_cells = [int(cell) for cell in record["pred_cells"]]
+        if len(pred_cells) != 10:
+            raise ValueError(f"Record {index} must provide 10 predicted digit cells")
+        if any(cell < -1 or cell >= EXPECTED_CONFIG["grid_size"] ** 2 for cell in pred_cells):
+            raise ValueError(f"Record {index} contains a predicted cell outside the benchmark grid")
+        fixation_cells = [int(cell) for cell in record.get("fixation_cells", [])]
+        if len(fixation_cells) != EXPECTED_OBSERVATION["max_fixations"]:
+            raise ValueError(f"Record {index} must contain exactly {EXPECTED_OBSERVATION['max_fixations']} fixations")
+        if any(cell < 0 or cell >= EXPECTED_CONFIG["grid_size"] ** 2 for cell in fixation_cells):
+            raise ValueError(f"Record {index} contains a fixation outside the benchmark grid")
+        target_mask, true_cells, target_count = validation_labels(index, by_digit)
+        requested_digits = [digit for digit, flag in enumerate(target_mask) if flag]
+        success = all(pred_cells[digit] == int(true_cells[digit]) for digit in requested_digits)
+        successes_by_count[target_count].append(float(success))
+        fixation_counts.append(len(fixation_cells))
+
+    missing_counts = [count for count, values in successes_by_count.items() if not values]
+    if missing_counts:
+        raise ValueError(f"Validation split did not produce required target-count groups: {missing_counts}")
+
+    avg_fixations = float(sum(fixation_counts) / len(fixation_counts))
+    pixel_fraction = float(
+        (
+            EXPECTED_OBSERVATION["glance_size"] ** 2
+            + avg_fixations * EXPECTED_OBSERVATION["patch_size"] ** 2
+        )
+        / (EXPECTED_CONFIG["image_size"] ** 2)
+    )
 
     return {
         str(count): {
@@ -75,7 +147,6 @@ def score_artifact(payload: dict[str, object]) -> dict[str, dict[str, float]]:
             "avg_fixations": avg_fixations,
         }
         for count, values in successes_by_count.items()
-        if values
     }
 
 
