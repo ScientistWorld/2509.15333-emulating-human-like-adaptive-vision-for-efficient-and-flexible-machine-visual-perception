@@ -65,5 +65,10 @@
 - Confirmed `python3 validate.py --compare` passes, download URLs return HTTP 200, and `eval/` plus `data/` do not import from `method/`.
 - Cleaned method-agnostic documentation and removed stale pending-job language. The verified milestone remains `core_claim_plus`.
 
+### [2026-06-25 04:45] - core_claim_plus
+- Final quality check confirmed the workspace is ready for gym use at `core_claim_plus`.
+- Verified the MNIST download endpoints return HTTP 200 and reran `python validate.py --compare` successfully.
+- Tightened `briefing/evaluation.md` to keep the method-agnostic evaluation brief focused on score ranges and artifact-based scoring.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

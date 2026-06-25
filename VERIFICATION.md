@@ -1,18 +1,16 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace already contained a functioning narrowed visual-search reproduction at `core_claim_plus`. The method implementation, saved artifacts, and evaluator supported the core claim: the reproduced active visual-search system beats the paper's RAM/DRAM baselines across 1, 2, 3, and 5 requested-digit settings while reporting the fixed observation budget.
+The workspace already contained a functioning narrowed visual-search reproduction at `core_claim_plus`. The method implementation, saved artifacts, and evaluator supported the core claim: the reproduced visual-search system beats the paper's RAM/DRAM baselines across 1, 2, 3, and 5 requested-digit settings while reporting the fixed observation budget.
 
 ## Issues Found
-- **Minor**: `scoring/scores.json` had only success, pixel fraction, and average-fixation values even though `scoring/reference.json` defined additional nonzero metrics (`target_recall`, `target_fixation_coverage`, and `duplicate_fixation_fraction`).
-- **Minor**: Problem-facing documentation contained some method-specific phrasing in `briefing/evaluation.md`, `scoring/CONSTRAINTS.md`, `scoring/DIRECTION.md`, and `data/__init__.py`.
-- **Minor**: `scripts/run.sh`, `PROGRESS.md`, and `MILESTONES.md` still described a pending value-threshold sweep that had not been verified.
+- **Minor**: `briefing/evaluation.md` still described the strongest published reference as an active visual-search system, which was more method-specific than needed for a method-agnostic evaluation brief.
+- **None critical**: Folder structure, scoring files, method/evaluation separation, train/test artifacts, and download portability passed the final audit.
 
 ## Fixes Applied
-- Regenerated `scoring/scores.json` from `checkpoints/adaptive_predictions_continued3.json` with the standard evaluator, adding all rubric metrics for every scored experiment.
-- Reworded method-agnostic and method-safe documentation to describe the visual-search problem, observation budget, and allowed research direction without leaking architecture or training details.
-- Replaced `scripts/run.sh` with a fixed-artifact verification/evaluation entry point and updated progress records to make clear that final scores use the verified fixed five-fixation artifact.
-- Verified all MNIST URLs in `scripts/download.sh` return HTTP 200, removed Python cache directories, and confirmed no committed code references `shared/`.
+- Reworded `briefing/evaluation.md` so the baseline/target section describes only published score ranges and points to `scoring/reference.json`.
+- Verified all four MNIST URLs in `scripts/download.sh` return HTTP 200.
+- Reran `python validate.py --compare`; it passed for reference scores, reproduced scores, train/test score artifacts, import separation, method-output evaluation wiring, and `shared/` path checks. The only reported warnings are the known train/test heuristic false positives caused by deterministic label reconstruction while still reading prediction artifacts.
 
 ## Final Judgment
 The workspace is ready to serve as a research gym for the reproduced visual-search slice. Improve-mode agents can build from the existing method and scored artifact. From-scratch agents can use the method-agnostic problem, data, and evaluation path without importing `method/`.
