@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Continue training from the verified AdaptiveNN checkpoint for 60 epochs at lower learning rate, then evaluate the continued artifact with the hardened visual-search evaluator."
+notes: "Continue training from the improved AdaptiveNN checkpoint for another 60 epochs at 5e-5 learning rate, then evaluate the second continued artifact with the hardened visual-search evaluator."

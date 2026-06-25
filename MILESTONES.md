@@ -37,5 +37,11 @@
 - The hardened evaluator regenerated per-sample predictions from the saved AdaptiveNN checkpoint, recomputed all four visual-search target-count experiments, and `python validate.py --compare` passed.
 - Restored `core_claim_plus` for the narrowed visual-search reproduction: 1, 2, 3, and 5 requested digit settings all exceed the paper's RAM/DRAM baselines while using 0.113 pixel fraction and 5 fixations.
 
+### [2026-06-25 01:58] - core_claim_plus
+- GPU continuation job `8850599f-6f0` completed with exit code 0.
+- Continued training from the verified AdaptiveNN checkpoint for 60 epochs and reran the hardened evaluator successfully.
+- Improved reproduced visual-search success rates to 0.966, 0.901, 0.877, and 0.763 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
+- The validation curve still improved late in the run, so the next job continues from the improved checkpoint at a smaller learning rate.
+
 ## Stop Justification
-- Not stopping; the next submitted job continues training from the verified checkpoint to try to narrow the remaining 5-target gap.
+- Not stopping; the next submitted job continues training from the improved checkpoint to try to narrow the remaining 5-target gap.

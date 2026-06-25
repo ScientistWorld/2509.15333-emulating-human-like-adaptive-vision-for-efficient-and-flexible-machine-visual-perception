@@ -14,15 +14,15 @@ set -e
 cd /home/user
 
 python -m method.train_adaptive \
-  --resume checkpoints/adaptive_visual_search.pt \
+  --resume checkpoints/adaptive_visual_search_continued.pt \
   --epochs 60 \
   --train-samples 50000 \
   --val-samples 5000 \
   --batch-size 128 \
-  --lr 1e-4 \
+  --lr 5e-5 \
   --policy-target-weight 0.0 \
-  --output checkpoints/adaptive_visual_search_continued.pt \
-  --predictions checkpoints/adaptive_predictions_continued.json
+  --output checkpoints/adaptive_visual_search_continued2.pt \
+  --predictions checkpoints/adaptive_predictions_continued2.json
 
-bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions_continued.json
+bash scripts/evaluate.sh --artifacts checkpoints/adaptive_predictions_continued2.json
 python validate.py --compare

@@ -22,11 +22,16 @@ The fresh post-audit training job completed end-to-end and produced strong scale
 
 The reproduced method slightly exceeds the paper's 1-target AdaptiveNN number, remains within a reasonable scaled-run gap for 2-3 targets, and is lower than the paper for 5-target search. It nevertheless beats the reported RAM/DRAM baselines across every visual-search setting while preserving the low-pixel observation constraint for this narrowed visual-search claim.
 
-`python validate.py --compare` passes on the current `scoring/scores.json`, but the last CPU verification job failed before scoring because `scripts/evaluate.sh` launched the evaluator as a file and hid the workspace root from `sys.path`. The evaluator has now been hardened to require one record for every validation index, reject benchmark config changes, validate the observation budget, and recompute success rates from the fixed deterministic validation split. The next submitted CPU job regenerates `checkpoints/adaptive_predictions.json` from the saved checkpoint and reruns scoring under this stricter contract inside the container.
+`python validate.py --compare` passes on the current `scoring/scores.json`. The current scored artifact is `checkpoints/adaptive_predictions_continued.json`, produced by continuing the verified AdaptiveNN checkpoint for 60 more epochs. It improved every visual-search setting under the hardened evaluator:
+
+- 1 requested digit: 0.966 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.952 and RAM/DRAM baselines 0.164/0.203.
+- 2 requested digits: 0.901 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.933 and DRAM baseline 0.196.
+- 3 requested digits: 0.877 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.907 and DRAM baseline 0.191.
+- 5 requested digits: 0.763 success at 0.113 pixel fraction and 5 fixations, versus paper AdaptiveNN 0.870 and DRAM baseline 0.189.
 
 ## Remaining
 
-- Complete the submitted CPU verification job for the hardened evaluator before promoting the milestone above `method_runs`.
+- Continue training from the improved checkpoint while the validation curve still shows late-run gains, especially for the 5-target setting.
 - Optionally add the passive CNN baseline artifact once more compute is available.
 - Reproduce secondary paper tasks beyond visual search if budget allows.
 - Close the remaining 5-target gap by training closer to the paper scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs.
@@ -63,7 +68,9 @@ Continuation audit on 2026-06-25 kept the working milestone at the instructed `c
 
 CPU verification job `e2140975-40f` completed successfully. It exported predictions from `checkpoints/adaptive_visual_search.pt`, reran the fixed-config hardened evaluator, and passed `python validate.py --compare`. The verified scores are 0.957, 0.887, 0.866, and 0.742 success for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations. This restores the narrowed visual-search milestone to `core_claim_plus`.
 
-To use remaining budget productively, the training script now supports loading a checkpoint for continued training. The next job resumes from the verified checkpoint for 60 epochs at lower learning rate and writes separate continued artifacts.
+GPU continuation job `8850599f-6f0` completed successfully. It resumed from the verified checkpoint, selected the best continued state, wrote `checkpoints/adaptive_visual_search_continued.pt` and `checkpoints/adaptive_predictions_continued.json`, and passed `python validate.py --compare`. The reproduced scores improved to 0.966, 0.901, 0.877, and 0.763 success for 1, 2, 3, and 5 requested digits respectively, all under the same fixed 0.113 pixel fraction and 5-fixation observation constraint.
+
+To use remaining budget productively, the next job resumes from `checkpoints/adaptive_visual_search_continued.pt` for 60 more epochs at a smaller learning rate and writes a separate second-continuation artifact.
 
 ## Deviations from Paper
 
