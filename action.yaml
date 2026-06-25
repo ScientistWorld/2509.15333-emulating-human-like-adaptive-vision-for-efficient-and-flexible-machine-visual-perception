@@ -1,6 +1,6 @@
-# Split evaluation complete.
-action: done
+# CPU verification for value-based adaptive stopping artifacts.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Made download.sh clone-relative and verified MNIST public fetch URLs plus no shared-path dependencies in method/eval/data scripts."
+notes: "Export fixed-budget and value-stopped AdaptiveNN artifacts from the best checkpoint, then run standard plus train/test evaluators."

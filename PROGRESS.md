@@ -74,9 +74,11 @@ GPU continuation job `df7cf75d-968` completed successfully. It resumed from `che
 
 The third continuation improved the hard 5-target setting but selected an early-run checkpoint and did not materially improve the easier settings, so the same-setting training curve is treated as plateaued. The final packaged milestone is `core_claim_plus`.
 
+Reactivation audit identified that the learned value baseline was not yet used for adaptive termination. The method now exports predictions either at a fixed five-fixation budget or at the first post-fixation step where the learned value estimate falls below a configured threshold. The standard evaluator now also reports the richer metric set already used by the train/test split evaluators: success rate, target recall, target-fixation coverage, pixel fraction, average fixations, and duplicate-fixation fraction. A CPU verification job is being submitted to sweep value-stop thresholds from the best checkpoint and score the resulting artifacts.
+
 ## Deviations from Paper
 
 - The paper trains the visual-search setting at much larger scale: 500k training scenes, 50k validation scenes, batch size 1024, and 200 epochs. This reproduction uses 50k training scenes, 5k validation scenes, batch size 128, and 150 epochs to fit the scheduler window.
 - The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, differential task-loss rewards, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.
-- The current scored artifact uses a fixed five-fixation budget for all samples. It reports the observation cost constraint, but does not separately score the paper's adaptive early-termination behavior.
+- The current published `scoring/scores.json` before the pending verification job uses a fixed five-fixation budget for all samples. The code now supports value-based adaptive stopping, and the pending CPU job will determine whether a stopped artifact should replace or supplement the fixed-budget score.

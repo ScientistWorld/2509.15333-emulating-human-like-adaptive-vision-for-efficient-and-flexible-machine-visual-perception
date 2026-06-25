@@ -110,6 +110,7 @@ class AdaptiveSearchNet(nn.Module):
         log_probs: list[torch.Tensor] = []
         entropies: list[torch.Tensor] = []
         values: list[torch.Tensor] = []
+        post_values: list[torch.Tensor] = []
         cells: list[torch.Tensor] = []
 
         for _ in range(self.max_fixations):
@@ -137,6 +138,7 @@ class AdaptiveSearchNet(nn.Module):
             evidence_logits = evidence_logits.clone()
             evidence_logits.scatter_(2, cell[:, None, None].expand(-1, 10, 1), local_digit_logits.unsqueeze(-1))
             logits_steps.append(evidence_logits + 0.1 * self._logits_from_state(state))
+            post_values.append(self.value(state).squeeze(-1))
 
         return {
             "logits_steps": logits_steps,
@@ -144,6 +146,7 @@ class AdaptiveSearchNet(nn.Module):
             "log_probs": log_probs,
             "entropies": entropies,
             "values": values,
+            "post_values": post_values,
             "cells": cells,
             "reg_logits": reg_logits,
         }

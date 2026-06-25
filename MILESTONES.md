@@ -55,5 +55,10 @@
 - Final reproduced visual-search success rates are 0.969, 0.910, 0.885, and 0.784 for 1, 2, 3, and 5 requested digits respectively, all at 0.113 pixel fraction and 5 fixations.
 - The third continuation improved overall success only slightly and selected an early-run checkpoint, so further same-setting continuation is not an efficient use of budget.
 
+### [2026-06-25 04:33] - core_claim_plus
+- Added export-time value-based adaptive stopping on top of the learned value network, while retaining fixed-budget export for comparison.
+- Tightened the standard evaluator to report target recall, target-fixation coverage, and duplicate-fixation fraction in addition to success and observation cost.
+- The next CPU verification job sweeps several value thresholds from the best checkpoint and scores both fixed and adaptively stopped artifacts.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

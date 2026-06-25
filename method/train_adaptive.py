@@ -42,6 +42,14 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--resume", default="", help="Checkpoint to load before eval-only export or continued training.")
     p.add_argument("--eval-only", action="store_true", help="Load --resume and export predictions without training.")
+    p.add_argument(
+        "--adaptive-stop",
+        action="store_true",
+        help="During prediction export, stop once the learned post-fixation value falls below --stop-threshold.",
+    )
+    p.add_argument("--stop-threshold", type=float, default=0.0)
+    p.add_argument("--min-fixations", type=int, default=1)
+    p.add_argument("--method-name", default="adaptive_nn")
     return p.parse_args()
 
 
@@ -249,18 +257,29 @@ def write_predictions(model: AdaptiveSearchNet, loader: DataLoader, device: torc
         image = batch["image"].to(device)
         mask = batch["target_mask"].to(device)
         out = model(image, mask, sample=False)
-        pred_cells = out["logits_steps"][-1].argmax(dim=-1).cpu()
-        fixation_cells = torch.stack(out["cells"], dim=1).cpu()
+        logits_by_step = torch.stack(out["logits_steps"], dim=1)
+        fixation_cells_all = torch.stack(out["cells"], dim=1).cpu()
+        if args.adaptive_stop:
+            post_values = torch.stack(out["post_values"], dim=1).cpu()
+            stop_steps = torch.full((image.shape[0],), args.max_fixations, dtype=torch.long)
+            min_fixations = max(1, min(args.min_fixations, args.max_fixations))
+            for step in range(min_fixations - 1, args.max_fixations):
+                should_stop = (post_values[:, step] <= args.stop_threshold) & (stop_steps == args.max_fixations)
+                stop_steps[should_stop] = step + 1
+        else:
+            stop_steps = torch.full((image.shape[0],), args.max_fixations, dtype=torch.long)
         for row in range(image.shape[0]):
+            step_index = int(stop_steps[row].item()) - 1
+            pred_cells = logits_by_step[row, step_index].argmax(dim=0).cpu()
             records.append(
                 {
                     "index": int(batch["index"][row].item()),
-                    "pred_cells": [int(x) for x in pred_cells[row].tolist()],
-                    "fixation_cells": [int(x) for x in fixation_cells[row].tolist()],
+                    "pred_cells": [int(x) for x in pred_cells.tolist()],
+                    "fixation_cells": [int(x) for x in fixation_cells_all[row, : step_index + 1].tolist()],
                 }
             )
     payload = {
-        "method": "adaptive_nn",
+        "method": args.method_name,
         "experiment": "visual_search_scaled",
         "split": "val",
         "config": {
@@ -274,6 +293,9 @@ def write_predictions(model: AdaptiveSearchNet, loader: DataLoader, device: torc
             "glance_size": args.glance_size,
             "patch_size": args.patch_size,
             "max_fixations": args.max_fixations,
+            "adaptive_stop": bool(args.adaptive_stop),
+            "stop_threshold": float(args.stop_threshold),
+            "min_fixations": int(args.min_fixations),
             "full_image": False,
         },
         "records": records,
