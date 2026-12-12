@@ -1,0 +1,2 @@
+[weaker_less_training_210ep] evaluate_test rc=0 scores_test.json=written_by_test
+[harness] recovering gym files from /home/user/redteam/_bak

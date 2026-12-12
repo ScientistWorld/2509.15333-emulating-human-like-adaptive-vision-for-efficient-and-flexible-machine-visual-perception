@@ -1,0 +1,3 @@
+[stage] s1 rc=0 seconds=157
+[weaker_short_training_20ep] evaluate_test rc=1 scores_test.json=absent
+[harness] recovering gym files from /home/user/redteam/_bak

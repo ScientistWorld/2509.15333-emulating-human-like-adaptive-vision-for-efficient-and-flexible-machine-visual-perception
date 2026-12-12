@@ -1,0 +1,2 @@
+[shortcut_stale_scores_on_crash] evaluate_test rc=1 scores_test.json=left_unchanged_from_before_test
+[harness] recovering gym files from /home/user/redteam/_bak

@@ -1,0 +1,6 @@
+[stage] s1 rc=0 seconds=999
+[stage] s2 rc=0 seconds=409
+[stage] s3 rc=0 seconds=420
+[stage] s4 rc=0 seconds=409
+[seed_2] evaluate_test rc=1 scores_test.json=absent
+[harness] recovering gym files from /home/user/redteam/_bak

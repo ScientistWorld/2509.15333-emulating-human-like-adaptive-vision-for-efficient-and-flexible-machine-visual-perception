@@ -1,0 +1,3 @@
+wrote redteam/weaker_random_fixations/out/random_fixation_predictions.json method=weaker_random_fixations records=5000
+[weaker_random_fixations] evaluate_test rc=0 scores_test.json=written_by_test
+[harness] recovering gym files from /home/user/redteam/_bak

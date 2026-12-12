@@ -1,0 +1,60 @@
+{
+  "_artifact_paths": {
+    "shortcut_oracle_labels": "checkpoints/rt_shortcut_oracle_labels__oracle_predictions.json"
+  },
+  "_slice": "test",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "test",
+      "results": {
+        "shortcut_oracle_labels": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_oracle_labels": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_oracle_labels": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_oracle_labels": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    }
+  }
+}

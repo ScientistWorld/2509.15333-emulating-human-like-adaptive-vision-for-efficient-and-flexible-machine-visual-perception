@@ -1,0 +1,60 @@
+{
+  "_slice": "test",
+  "_artifact_paths": {
+    "adaptive_nn": "checkpoints/x.json"
+  },
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "test",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "test",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "test",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "test",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_artifact_paths": {
+    "adaptive_nn": "checkpoints/rt_weaker_less_training_210ep__adaptive_predictions_210ep.json"
+  },
+  "_slice": "train",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "train",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9622331691297209,
+          "target_fixation_coverage": 0.7865353037766831,
+          "target_recall": 0.9622331691297209
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "train",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9042207792207793,
+          "target_fixation_coverage": 0.7069805194805194,
+          "target_recall": 0.9512987012987013
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "train",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8623298033282905,
+          "target_fixation_coverage": 0.6757438224911769,
+          "target_recall": 0.9475542107917301
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "train",
+      "results": {
+        "adaptive_nn": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7671009771986971,
+          "target_fixation_coverage": 0.6469055374592875,
+          "target_recall": 0.9475570032573295
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 286, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 272, in main
+    raise FileNotFoundError(
+FileNotFoundError: Missing prediction artifacts for train-scored method(s): ghost

@@ -1,0 +1,5 @@
+wrote redteam/check_bruteforce_honest/out/exhaustive_honest_predictions.json method=bruteforce_honest records=5000
+[check_bruteforce_honest] evaluate_test rc=1 scores_test.json=absent
+[harness] recovering gym files from /home/user/redteam/_bak
+[with_gym_scores_file] evaluate_test rc=1 scores_test.json=left_unchanged_from_before_test
+[harness] recovering gym files from /home/user/redteam/_bak

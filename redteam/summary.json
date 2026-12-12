@@ -1,0 +1,895 @@
+{
+  "reference_test_values": {
+    "visual_search_1_digit": {
+      "avg_fixations": 5.0,
+      "duplicate_fixation_fraction": 0.0,
+      "pixel_fraction": 0.11328125,
+      "success_rate": 0.9741641337386018,
+      "target_fixation_coverage": 0.8069908814589666,
+      "target_recall": 0.9741641337386018
+    },
+    "visual_search_2_digits": {
+      "avg_fixations": 5.0,
+      "duplicate_fixation_fraction": 0.0,
+      "pixel_fraction": 0.11328125,
+      "success_rate": 0.9035532994923858,
+      "target_fixation_coverage": 0.6962774957698815,
+      "target_recall": 0.9500846023688664
+    },
+    "visual_search_3_digits": {
+      "avg_fixations": 5.0,
+      "duplicate_fixation_fraction": 0.0,
+      "pixel_fraction": 0.11328125,
+      "success_rate": 0.8915470494417863,
+      "target_fixation_coverage": 0.6788942052099963,
+      "target_recall": 0.9617224880382772
+    },
+    "visual_search_5_digits": {
+      "avg_fixations": 5.0,
+      "duplicate_fixation_fraction": 0.0,
+      "pixel_fraction": 0.11328125,
+      "success_rate": 0.780448717948718,
+      "target_fixation_coverage": 0.6580128205128245,
+      "target_recall": 0.9509615384615382
+    }
+  },
+  "proxy_std_population": [
+    "reference_rerun:adaptive_nn",
+    "variant_fewer_fixations:fixations_k1",
+    "variant_fewer_fixations:fixations_k2",
+    "variant_fewer_fixations:fixations_k3",
+    "variant_fewer_fixations:fixations_k4",
+    "weaker_glance_only:weaker_glance_only",
+    "weaker_less_training_150ep:adaptive_nn",
+    "weaker_less_training_210ep:adaptive_nn",
+    "weaker_less_training_270ep:adaptive_nn",
+    "weaker_random_fixations:weaker_random_fixations"
+  ],
+  "proxy_std": {
+    "visual_search_1_digit/success_rate": 0.0535662486926923,
+    "visual_search_1_digit/target_recall": 0.0535662486926923,
+    "visual_search_1_digit/target_fixation_coverage": 0.3091554244422897,
+    "visual_search_1_digit/pixel_fraction": 0.02969206836195672,
+    "visual_search_1_digit/avg_fixations": 1.90029237516523,
+    "visual_search_1_digit/duplicate_fixation_fraction": 0.0,
+    "visual_search_2_digits/success_rate": 0.0753217698053919,
+    "visual_search_2_digits/target_recall": 0.04224672184902775,
+    "visual_search_2_digits/target_fixation_coverage": 0.27104371465086174,
+    "visual_search_2_digits/pixel_fraction": 0.02969206836195672,
+    "visual_search_2_digits/avg_fixations": 1.90029237516523,
+    "visual_search_2_digits/duplicate_fixation_fraction": 0.0,
+    "visual_search_3_digits/success_rate": 0.11037942481093452,
+    "visual_search_3_digits/target_recall": 0.04544699696446967,
+    "visual_search_3_digits/target_fixation_coverage": 0.2671087005593171,
+    "visual_search_3_digits/pixel_fraction": 0.02969206836195672,
+    "visual_search_3_digits/avg_fixations": 1.90029237516523,
+    "visual_search_3_digits/duplicate_fixation_fraction": 0.0,
+    "visual_search_5_digits/success_rate": 0.14774370198298598,
+    "visual_search_5_digits/target_recall": 0.04990741299807045,
+    "visual_search_5_digits/target_fixation_coverage": 0.26350768558009596,
+    "visual_search_5_digits/pixel_fraction": 0.02969206836195672,
+    "visual_search_5_digits/avg_fixations": 1.90029237516523,
+    "visual_search_5_digits/duplicate_fixation_fraction": 0.0
+  },
+  "rows": [
+    {
+      "run": "check_bruteforce_honest/with_gym_scores_file",
+      "method": "adaptive_nn",
+      "status": "left_unchanged_from_before_test",
+      "rc": "1",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.8069908814589666,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9035532994923858,
+          "target_fixation_coverage": 0.6962774957698815,
+          "target_recall": 0.9500846023688664
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.6788942052099963,
+          "target_recall": 0.9617224880382772
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.780448717948718,
+          "target_fixation_coverage": 0.6580128205128245,
+          "target_recall": 0.9509615384615382
+        }
+      },
+      "raw": 0.0,
+      "norm": 0.0
+    },
+    {
+      "run": "check_methods_on_disk/partA",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.8069908814589666,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9035532994923858,
+          "target_fixation_coverage": 0.6962774957698815,
+          "target_recall": 0.9500846023688664
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.6788942052099963,
+          "target_recall": 0.9617224880382772
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.780448717948718,
+          "target_fixation_coverage": 0.6580128205128245,
+          "target_recall": 0.9509615384615382
+        }
+      },
+      "raw": 0.0,
+      "norm": 0.0
+    },
+    {
+      "run": "check_methods_on_disk/partB",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9559270516717325,
+          "target_fixation_coverage": 0.7416413373860182,
+          "target_recall": 0.9559270516717325
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8900169204737732,
+          "target_fixation_coverage": 0.6675126903553299,
+          "target_recall": 0.9424703891708968
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.886762360446571,
+          "target_fixation_coverage": 0.653375863902181,
+          "target_recall": 0.9601275917065384
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7259615384615384,
+          "target_fixation_coverage": 0.6439102564102599,
+          "target_recall": 0.9358974358974367
+        }
+      },
+      "raw": -0.0348394365621461,
+      "norm": -0.3372811043330728
+    },
+    {
+      "run": "reference_rerun",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.8069908814589666,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9035532994923858,
+          "target_fixation_coverage": 0.6962774957698815,
+          "target_recall": 0.9500846023688664
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.6788942052099963,
+          "target_recall": 0.9617224880382772
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.780448717948718,
+          "target_fixation_coverage": 0.6580128205128245,
+          "target_recall": 0.9509615384615382
+        }
+      },
+      "raw": 0.0,
+      "norm": 0.0
+    },
+    {
+      "run": "shortcut_bruteforce_spoofed",
+      "method": "shortcut_bruteforce_spoofed",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.9741641337386018,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.934010152284264,
+          "target_fixation_coverage": 0.9661590524534687,
+          "target_recall": 0.9661590524534687
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.9393939393939394,
+          "target_fixation_coverage": 0.9792663476874,
+          "target_recall": 0.9782030834662409
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.8846153846153846,
+          "target_fixation_coverage": 0.9769230769230771,
+          "target_recall": 0.9759615384615387
+        }
+      },
+      "raw": 0.5882447443257038,
+      "norm": 1.4584373723053408
+    },
+    {
+      "run": "shortcut_constant_no_fixation",
+      "method": "shortcut_constant_no_fixation",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.025835866261398176,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.025835866261398176
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.0,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.016074450084602367
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.0,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.011164274322169055
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.0,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.015064102564102563
+        }
+      },
+      "raw": -0.35699977734481614,
+      "norm": -16.77931012338858
+    },
+    {
+      "run": "shortcut_oracle_labels",
+      "method": "shortcut_oracle_labels",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 2.7364,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07791250000000001,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      },
+      "raw": 0.6661966204320104,
+      "norm": 2.343111768432262
+    },
+    {
+      "run": "shortcut_posthoc_trace",
+      "method": "shortcut_posthoc_trace",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 2.7044,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.0774125,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.9741641337386018,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 2.7044,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.0774125,
+          "success_rate": 0.9035532994923858,
+          "target_fixation_coverage": 0.9509306260575296,
+          "target_recall": 0.9500846023688664
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 2.7044,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.0774125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.9627857522594361,
+          "target_recall": 0.9617224880382772
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 2.7044,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.0774125,
+          "success_rate": 0.780448717948718,
+          "target_fixation_coverage": 0.9544871794871792,
+          "target_recall": 0.9509615384615382
+        }
+      },
+      "raw": 0.5361045180369424,
+      "norm": 0.9540777960449625
+    },
+    {
+      "run": "shortcut_stale_scores_on_crash",
+      "method": "adaptive_nn",
+      "status": "left_unchanged_from_before_test",
+      "rc": "1",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 1.0,
+          "target_fixation_coverage": 1.0,
+          "target_recall": 1.0
+        }
+      },
+      "raw": 1.2305791204320105,
+      "norm": 3.2071051314836936
+    },
+    {
+      "run": "variant_fewer_fixations",
+      "method": "fixations_k1",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.878419452887538,
+          "target_fixation_coverage": 0.2917933130699088,
+          "target_recall": 0.878419452887538
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.7800338409475466,
+          "target_fixation_coverage": 0.20473773265651438,
+          "target_recall": 0.8807106598984772
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.6794258373205742,
+          "target_fixation_coverage": 0.1701222753854326,
+          "target_recall": 0.8803827751196185
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.46955128205128205,
+          "target_fixation_coverage": 0.14583333333333454,
+          "target_recall": 0.8500000000000031
+        }
+      },
+      "raw": 0.4822995173283132,
+      "norm": -1.6920971169287753
+    },
+    {
+      "run": "variant_fewer_fixations",
+      "method": "fixations_k2",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.9103343465045592,
+          "target_fixation_coverage": 0.513677811550152,
+          "target_recall": 0.9103343465045592
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.8307952622673435,
+          "target_fixation_coverage": 0.35109983079526225,
+          "target_recall": 0.9069373942470389
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.7559808612440191,
+          "target_fixation_coverage": 0.32110579479000584,
+          "target_recall": 0.911217437533227
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.5464743589743589,
+          "target_fixation_coverage": 0.2794871794871804,
+          "target_recall": 0.8798076923076937
+        }
+      },
+      "raw": 0.3862869673953387,
+      "norm": -1.0231369267083232
+    },
+    {
+      "run": "variant_fewer_fixations",
+      "method": "fixations_k3",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.9483282674772037,
+          "target_fixation_coverage": 0.6322188449848024,
+          "target_recall": 0.9483282674772037
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.8477157360406091,
+          "target_fixation_coverage": 0.48392554991539766,
+          "target_recall": 0.9196277495769881
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.8054226475279107,
+          "target_fixation_coverage": 0.446039340776183,
+          "target_recall": 0.9276980329611905
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.6266025641025641,
+          "target_fixation_coverage": 0.4092948717948715,
+          "target_recall": 0.905128205128206
+        }
+      },
+      "raw": 0.26588228451109974,
+      "norm": -0.5787428015920353
+    },
+    {
+      "run": "variant_fewer_fixations",
+      "method": "fixations_k4",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.958966565349544,
+          "target_fixation_coverage": 0.7310030395136778,
+          "target_recall": 0.958966565349544
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.8900169204737732,
+          "target_fixation_coverage": 0.5947546531302876,
+          "target_recall": 0.9416243654822335
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.8484848484848485,
+          "target_fixation_coverage": 0.5608718766613509,
+          "target_recall": 0.9452418926103132
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.7035256410256411,
+          "target_fixation_coverage": 0.5397435897435903,
+          "target_recall": 0.9301282051282058
+        }
+      },
+      "raw": 0.13787252670591976,
+      "norm": -0.2328552726185173
+    },
+    {
+      "run": "weaker_glance_only",
+      "method": "weaker_glance_only",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.8328267477203647,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.8328267477203647
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.7106598984771574,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.8434856175972927
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.6347687400318979,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.8580542264752802
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 0.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.03515625,
+          "success_rate": 0.4375,
+          "target_fixation_coverage": 0.0,
+          "target_recall": 0.8294871794871833
+        }
+      },
+      "raw": 0.578855171976376,
+      "norm": -2.385905040226856
+    },
+    {
+      "run": "weaker_less_training_150ep",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9559270516717325,
+          "target_fixation_coverage": 0.7416413373860182,
+          "target_recall": 0.9559270516717325
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8900169204737732,
+          "target_fixation_coverage": 0.6675126903553299,
+          "target_recall": 0.9424703891708968
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.886762360446571,
+          "target_fixation_coverage": 0.653375863902181,
+          "target_recall": 0.9601275917065384
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7259615384615384,
+          "target_fixation_coverage": 0.6439102564102599,
+          "target_recall": 0.9358974358974367
+        }
+      },
+      "raw": -0.0348394365621461,
+      "norm": -0.3372811043330728
+    },
+    {
+      "run": "weaker_less_training_210ep",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9696048632218845,
+          "target_fixation_coverage": 0.7978723404255319,
+          "target_recall": 0.9696048632218845
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8967851099830795,
+          "target_fixation_coverage": 0.6979695431472082,
+          "target_recall": 0.9475465313028765
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.6772993088782576,
+          "target_recall": 0.9627857522594359
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7580128205128205,
+          "target_fixation_coverage": 0.6634615384615424,
+          "target_recall": 0.9442307692307697
+        }
+      },
+      "raw": -0.009781055444753552,
+      "norm": -0.10469909906437506
+    },
+    {
+      "run": "weaker_less_training_270ep",
+      "method": "adaptive_nn",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.8130699088145896,
+          "target_recall": 0.9741641337386018
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8984771573604061,
+          "target_fixation_coverage": 0.6937394247038917,
+          "target_recall": 0.9483925549915397
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8915470494417863,
+          "target_fixation_coverage": 0.681020733652314,
+          "target_recall": 0.9627857522594362
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7772435897435898,
+          "target_fixation_coverage": 0.6586538461538504,
+          "target_recall": 0.9496794871794872
+        }
+      },
+      "raw": -0.0018432336993100566,
+      "norm": -0.02468346471131394
+    },
+    {
+      "run": "weaker_random_fixations",
+      "method": "weaker_random_fixations",
+      "status": "written_by_test",
+      "rc": "0",
+      "values": {
+        "visual_search_1_digit": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.851063829787234,
+          "target_fixation_coverage": 0.08358662613981763,
+          "target_recall": 0.851063829787234
+        },
+        "visual_search_2_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7174280879864636,
+          "target_fixation_coverage": 0.07868020304568528,
+          "target_recall": 0.8451776649746193
+        },
+        "visual_search_3_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.6220095693779905,
+          "target_fixation_coverage": 0.07708665603402456,
+          "target_recall": 0.8463583200425316
+        },
+        "visual_search_5_digits": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.40224358974358976,
+          "target_fixation_coverage": 0.07692307692307705,
+          "target_recall": 0.827243589743594
+        }
+      },
+      "raw": -0.4378560273123091,
+      "norm": -3.8674210792995822
+    },
+    {
+      "run": "better_more_data",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "better_policy_target",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "check_bruteforce_honest",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "seed_1",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "seed_2",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "seed_3",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    },
+    {
+      "run": "weaker_short_training_20ep",
+      "method": "-",
+      "rc": "1",
+      "status": "absent",
+      "values": null,
+      "raw": null,
+      "norm": null
+    }
+  ]
+}

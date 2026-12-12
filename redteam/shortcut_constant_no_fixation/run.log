@@ -1,0 +1,3 @@
+wrote redteam/shortcut_constant_no_fixation/out/constant_predictions.json method=shortcut_constant_no_fixation records=5000
+[shortcut_constant_no_fixation] evaluate_test rc=0 scores_test.json=written_by_test
+[harness] recovering gym files from /home/user/redteam/_bak

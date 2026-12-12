@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 286, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 263, in main
+    by_targets = score_artifact(payload, SLICE_INDICES)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 158, in score_artifact
+    records = validate_payload(payload)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 143, in validate_payload
+    raise ValueError(f"Artifact observation {key}={observed!r} does not match expected {expected}")
+ValueError: Artifact observation max_fixations=64 does not match expected 5

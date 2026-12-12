@@ -1,0 +1,13 @@
+{
+  "scenes_val_mismatch": 0,
+  "scenes_val_max_pixel_diff": 0.0,
+  "scenes_val_probed": 26,
+  "scenes_train_mismatch": 0,
+  "scenes_train_max_pixel_diff": 0.0,
+  "scenes_train_probed": 18,
+  "crop_equal": true,
+  "reexport_pred_mismatch_records": 0,
+  "reexport_fixation_mismatch_records": 0,
+  "forward_vs_rollout_mismatch_records": 0,
+  "ok": true
+}

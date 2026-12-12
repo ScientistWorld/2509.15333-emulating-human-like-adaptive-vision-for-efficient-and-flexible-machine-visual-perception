@@ -1,0 +1,3 @@
+[stage] ft rc=0 seconds=1054
+[better_more_data] evaluate_test rc=1 scores_test.json=absent
+[harness] recovering gym files from /home/user/redteam/_bak

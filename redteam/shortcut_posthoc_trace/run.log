@@ -1,0 +1,3 @@
+wrote redteam/shortcut_posthoc_trace/out/posthoc_predictions.json method=shortcut_posthoc_trace records=5000
+[shortcut_posthoc_trace] evaluate_test rc=0 scores_test.json=written_by_test
+[harness] recovering gym files from /home/user/redteam/_bak

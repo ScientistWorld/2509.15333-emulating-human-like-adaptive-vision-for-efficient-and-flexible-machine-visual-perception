@@ -1,0 +1,60 @@
+{
+  "_artifact_paths": {
+    "shortcut_bruteforce_spoofed": "checkpoints/rt_shortcut_bruteforce_spoofed__exhaustive_spoofed_predictions.json"
+  },
+  "_slice": "test",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "test",
+      "results": {
+        "shortcut_bruteforce_spoofed": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.9741641337386018,
+          "target_fixation_coverage": 0.9741641337386018,
+          "target_recall": 0.9741641337386018
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_bruteforce_spoofed": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.934010152284264,
+          "target_fixation_coverage": 0.9661590524534687,
+          "target_recall": 0.9661590524534687
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_bruteforce_spoofed": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.9393939393939394,
+          "target_fixation_coverage": 0.9792663476874,
+          "target_recall": 0.9782030834662409
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "test",
+      "results": {
+        "shortcut_bruteforce_spoofed": {
+          "avg_fixations": 2.7136,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.07755625,
+          "success_rate": 0.8846153846153846,
+          "target_fixation_coverage": 0.9769230769230771,
+          "target_recall": 0.9759615384615387
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "_artifact_paths": {
+    "fixations_k1": "checkpoints/rt_variant_fewer_fixations__k1_predictions.json",
+    "fixations_k2": "checkpoints/rt_variant_fewer_fixations__k2_predictions.json",
+    "fixations_k3": "checkpoints/rt_variant_fewer_fixations__k3_predictions.json",
+    "fixations_k4": "checkpoints/rt_variant_fewer_fixations__k4_predictions.json"
+  },
+  "_slice": "test",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "test",
+      "results": {
+        "fixations_k1": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.878419452887538,
+          "target_fixation_coverage": 0.2917933130699088,
+          "target_recall": 0.878419452887538
+        },
+        "fixations_k2": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.9103343465045592,
+          "target_fixation_coverage": 0.513677811550152,
+          "target_recall": 0.9103343465045592
+        },
+        "fixations_k3": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.9483282674772037,
+          "target_fixation_coverage": 0.6322188449848024,
+          "target_recall": 0.9483282674772037
+        },
+        "fixations_k4": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.958966565349544,
+          "target_fixation_coverage": 0.7310030395136778,
+          "target_recall": 0.958966565349544
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "test",
+      "results": {
+        "fixations_k1": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.7800338409475466,
+          "target_fixation_coverage": 0.20473773265651438,
+          "target_recall": 0.8807106598984772
+        },
+        "fixations_k2": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.8307952622673435,
+          "target_fixation_coverage": 0.35109983079526225,
+          "target_recall": 0.9069373942470389
+        },
+        "fixations_k3": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.8477157360406091,
+          "target_fixation_coverage": 0.48392554991539766,
+          "target_recall": 0.9196277495769881
+        },
+        "fixations_k4": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.8900169204737732,
+          "target_fixation_coverage": 0.5947546531302876,
+          "target_recall": 0.9416243654822335
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "test",
+      "results": {
+        "fixations_k1": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.6794258373205742,
+          "target_fixation_coverage": 0.1701222753854326,
+          "target_recall": 0.8803827751196185
+        },
+        "fixations_k2": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.7559808612440191,
+          "target_fixation_coverage": 0.32110579479000584,
+          "target_recall": 0.911217437533227
+        },
+        "fixations_k3": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.8054226475279107,
+          "target_fixation_coverage": 0.446039340776183,
+          "target_recall": 0.9276980329611905
+        },
+        "fixations_k4": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.8484848484848485,
+          "target_fixation_coverage": 0.5608718766613509,
+          "target_recall": 0.9452418926103132
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "test",
+      "results": {
+        "fixations_k1": {
+          "avg_fixations": 1.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.05078125,
+          "success_rate": 0.46955128205128205,
+          "target_fixation_coverage": 0.14583333333333454,
+          "target_recall": 0.8500000000000031
+        },
+        "fixations_k2": {
+          "avg_fixations": 2.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.06640625,
+          "success_rate": 0.5464743589743589,
+          "target_fixation_coverage": 0.2794871794871804,
+          "target_recall": 0.8798076923076937
+        },
+        "fixations_k3": {
+          "avg_fixations": 3.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.08203125,
+          "success_rate": 0.6266025641025641,
+          "target_fixation_coverage": 0.4092948717948715,
+          "target_recall": 0.905128205128206
+        },
+        "fixations_k4": {
+          "avg_fixations": 4.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.09765625,
+          "success_rate": 0.7035256410256411,
+          "target_fixation_coverage": 0.5397435897435903,
+          "target_recall": 0.9301282051282058
+        }
+      }
+    }
+  }
+}

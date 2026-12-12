@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 286, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 263, in main
+    by_targets = score_artifact(payload, SLICE_INDICES)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 176, in score_artifact
+    raise ValueError(f"Record {index} must provide 10 predicted digit cells")
+ValueError: Record 1 must provide 10 predicted digit cells

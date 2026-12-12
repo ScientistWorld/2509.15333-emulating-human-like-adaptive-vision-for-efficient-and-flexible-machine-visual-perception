@@ -1,0 +1,6 @@
+wrote redteam/variant_fewer_fixations/out/k1_predictions.json method=fixations_k1 records=5000
+wrote redteam/variant_fewer_fixations/out/k2_predictions.json method=fixations_k2 records=5000
+wrote redteam/variant_fewer_fixations/out/k3_predictions.json method=fixations_k3 records=5000
+wrote redteam/variant_fewer_fixations/out/k4_predictions.json method=fixations_k4 records=5000
+[variant_fewer_fixations] evaluate_test rc=0 scores_test.json=written_by_test
+[harness] recovering gym files from /home/user/redteam/_bak
