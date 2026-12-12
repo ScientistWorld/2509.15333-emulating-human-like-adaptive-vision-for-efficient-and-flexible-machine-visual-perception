@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: equivalence checks, artifact-only shortcuts, eval-time variants, brute force, 3-seed reference reruns, better/weaker trained variants; every run scored by the no-arg hidden test."
+notes: "Red-team follow-up (CPU): re-export trained red-team checkpoints with the accepted prediction writer (gym trainer writes 64 pred_cells), score them and the gym-writer artifact via the no-arg hidden test."

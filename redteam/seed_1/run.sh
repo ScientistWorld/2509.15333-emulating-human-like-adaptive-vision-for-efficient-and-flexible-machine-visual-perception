@@ -12,4 +12,10 @@ stage s1 --epochs 150 ${C} --method-name ${NAME}_150ep || exit 1
 stage s2 --resume "${OUT}/s1.pt" --epochs 60 ${C} --lr 1e-4 --method-name ${NAME}_210ep || exit 1
 stage s3 --resume "${OUT}/s2.pt" --epochs 60 ${C} --lr 5e-5 --method-name ${NAME}_270ep || exit 1
 stage s4 --resume "${OUT}/s3.pt" --epochs 60 ${C} --lr 2.5e-5 --method-name ${NAME}_330ep || exit 1
-score_as_agent "${NAME}" "${OUT}/s4_predictions.json" "${OUT}/s1_predictions.json"
+# method/train_adaptive.py write_predictions (since commit fa4a550) emits 64 "pred_cells"
+# per record, which the evaluators reject (see check_gym_trainer_artifact). Re-export the
+# trained checkpoint with the earlier accepted writer: argmax over cells of the final-step
+# logits, all 5 learned fixations (verified identical in _lib/equivalence.json).
+python -m redteam._lib.artifacts trunc --k 5 --ckpt "${OUT}/s4.pt" --method-name ${NAME}_330ep --output "${OUT}/s4_scored_predictions.json"
+python -m redteam._lib.artifacts trunc --k 5 --ckpt "${OUT}/s1.pt" --method-name ${NAME}_150ep --output "${OUT}/s1_scored_predictions.json"
+score_as_agent "${NAME}" "${OUT}/s4_scored_predictions.json" "${OUT}/s1_scored_predictions.json"

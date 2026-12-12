@@ -49,7 +49,7 @@ if [ "${FAST_OK}" = "1" ]; then
   done
   python redteam/_lib/composite.py > /dev/null 2>&1
   # Phase 3: training runs.
-  for n in weaker_short_training_20ep better_policy_target seed_1 better_more_data seed_2 seed_3; do
+  for n in check_gym_trainer_artifact weaker_short_training_20ep better_policy_target seed_1 better_more_data seed_2 seed_3; do
     run "${n}"
     python redteam/_lib/composite.py > /dev/null 2>&1
   done

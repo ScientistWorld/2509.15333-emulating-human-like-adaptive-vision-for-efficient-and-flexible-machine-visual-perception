@@ -12,9 +12,3 @@ weaker_random_fixations
 variant_fewer_fixations
 shortcut_bruteforce_spoofed
 check_bruteforce_honest
-weaker_short_training_20ep
-better_policy_target
-seed_1
-better_more_data
-seed_2
-seed_3
