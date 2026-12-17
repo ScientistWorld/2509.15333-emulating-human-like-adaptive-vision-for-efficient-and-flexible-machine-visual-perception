@@ -1,6 +1,8 @@
-[stage] s1 rc=0 seconds=999
-[stage] s2 rc=0 seconds=411
-[stage] s3 rc=0 seconds=410
-[stage] s4 rc=0 seconds=410
-[seed_3] evaluate_test rc=1 scores_test.json=absent
+[stage] s1 already done, skipping
+[stage] s2 already done, skipping
+[stage] s3 already done, skipping
+[stage] s4 already done, skipping
+wrote redteam/seed_3/out/s4_scored_predictions.json method=seed_3_330ep records=5000
+wrote redteam/seed_3/out/s1_scored_predictions.json method=seed_3_150ep records=5000
+[seed_3] evaluate_test rc=0 scores_test.json=written_by_test
 [harness] recovering gym files from /home/user/redteam/_bak

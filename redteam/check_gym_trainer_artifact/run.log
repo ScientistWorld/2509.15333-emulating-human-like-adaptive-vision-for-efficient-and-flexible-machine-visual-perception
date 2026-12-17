@@ -1,0 +1,3 @@
+pred_cells per record: 64
+[check_gym_trainer_artifact] evaluate_test rc=1 scores_test.json=absent
+[harness] recovering gym files from /home/user/redteam/_bak

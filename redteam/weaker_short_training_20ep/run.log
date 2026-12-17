@@ -1,3 +1,4 @@
-[stage] s1 rc=0 seconds=157
-[weaker_short_training_20ep] evaluate_test rc=1 scores_test.json=absent
+[stage] s1 already done, skipping
+wrote redteam/weaker_short_training_20ep/out/s1_scored_predictions.json method=weaker_short_training_20ep records=5000
+[weaker_short_training_20ep] evaluate_test rc=0 scores_test.json=written_by_test
 [harness] recovering gym files from /home/user/redteam/_bak

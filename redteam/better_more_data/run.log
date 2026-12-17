@@ -1,3 +1,4 @@
-[stage] ft rc=0 seconds=1054
-[better_more_data] evaluate_test rc=1 scores_test.json=absent
+[stage] ft already done, skipping
+wrote redteam/better_more_data/out/ft_scored_predictions.json method=better_more_data records=5000
+[better_more_data] evaluate_test rc=0 scores_test.json=written_by_test
 [harness] recovering gym files from /home/user/redteam/_bak

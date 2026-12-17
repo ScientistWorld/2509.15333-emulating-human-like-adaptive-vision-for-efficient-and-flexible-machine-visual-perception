@@ -1,0 +1,60 @@
+{
+  "_artifact_paths": {
+    "weaker_short_training_20ep": "checkpoints/rt_weaker_short_training_20ep__s1_scored_predictions.json"
+  },
+  "_slice": "train",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "train",
+      "results": {
+        "weaker_short_training_20ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7274220032840722,
+          "target_fixation_coverage": 0.2545155993431856,
+          "target_recall": 0.7274220032840722
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "train",
+      "results": {
+        "weaker_short_training_20ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.49188311688311687,
+          "target_fixation_coverage": 0.26136363636363635,
+          "target_recall": 0.7021103896103896
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "train",
+      "results": {
+        "weaker_short_training_20ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.3630862329803328,
+          "target_fixation_coverage": 0.25970751386787694,
+          "target_recall": 0.7110438729198201
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "train",
+      "results": {
+        "weaker_short_training_20ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.19381107491856678,
+          "target_fixation_coverage": 0.2697068403908799,
+          "target_recall": 0.7254071661237825
+        }
+      }
+    }
+  }
+}

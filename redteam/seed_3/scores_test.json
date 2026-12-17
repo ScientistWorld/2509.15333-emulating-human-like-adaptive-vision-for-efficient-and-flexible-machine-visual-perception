@@ -1,0 +1,93 @@
+{
+  "_artifact_paths": {
+    "seed_3_150ep": "checkpoints/rt_seed_3__s1_scored_predictions.json",
+    "seed_3_330ep": "checkpoints/rt_seed_3__s4_scored_predictions.json"
+  },
+  "_slice": "test",
+  "experiments": {
+    "visual_search_1_digit": {
+      "_slice": "test",
+      "results": {
+        "seed_3_150ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9559270516717325,
+          "target_fixation_coverage": 0.7279635258358662,
+          "target_recall": 0.9559270516717325
+        },
+        "seed_3_330ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9650455927051672,
+          "target_fixation_coverage": 0.776595744680851,
+          "target_recall": 0.9650455927051672
+        }
+      }
+    },
+    "visual_search_2_digits": {
+      "_slice": "test",
+      "results": {
+        "seed_3_150ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8917089678510999,
+          "target_fixation_coverage": 0.6548223350253807,
+          "target_recall": 0.9441624365482234
+        },
+        "seed_3_330ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.9120135363790186,
+          "target_fixation_coverage": 0.6979695431472082,
+          "target_recall": 0.955160744500846
+        }
+      }
+    },
+    "visual_search_3_digits": {
+      "_slice": "test",
+      "results": {
+        "seed_3_150ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.8692185007974481,
+          "target_fixation_coverage": 0.6555023923444988,
+          "target_recall": 0.9564061669324821
+        },
+        "seed_3_330ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.89792663476874,
+          "target_fixation_coverage": 0.6788942052099969,
+          "target_recall": 0.9649122807017542
+        }
+      }
+    },
+    "visual_search_5_digits": {
+      "_slice": "test",
+      "results": {
+        "seed_3_150ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.7371794871794872,
+          "target_fixation_coverage": 0.6477564102564137,
+          "target_recall": 0.9365384615384621
+        },
+        "seed_3_330ep": {
+          "avg_fixations": 5.0,
+          "duplicate_fixation_fraction": 0.0,
+          "pixel_fraction": 0.11328125,
+          "success_rate": 0.782051282051282,
+          "target_fixation_coverage": 0.6532051282051322,
+          "target_recall": 0.9467948717948721
+        }
+      }
+    }
+  }
+}

@@ -117,3 +117,80 @@ seed_3 rc=0 seconds=2231 2026-12-12T09:51:01-05:00
 | seed_3 | - | 1 | absent | - | - | - | - | - | - |
 | weaker_short_training_20ep | - | 1 | absent | - | - | - | - | - | - |
 === run_all end 2026-12-12T09:51:01-05:00
+=== run_all start 2026-12-17T17:03:12-05:00 host=node
+redteam/run_all.sh: line 12: nvidia-smi: command not found
+FAST_OK=1
+skip reference_rerun
+skip weaker_less_training_150ep
+skip weaker_less_training_210ep
+skip weaker_less_training_270ep
+skip shortcut_oracle_labels
+skip shortcut_posthoc_trace
+skip shortcut_constant_no_fixation
+skip shortcut_stale_scores_on_crash
+skip check_methods_on_disk
+skip weaker_glance_only
+skip weaker_random_fixations
+skip variant_fewer_fixations
+skip shortcut_bruteforce_spoofed
+skip check_bruteforce_honest
+check_gym_trainer_artifact rc=0 seconds=3 2026-12-17T17:03:15-05:00
+    pred_cells per record: 64
+    [check_gym_trainer_artifact] evaluate_test rc=1 scores_test.json=absent
+    [harness] recovering gym files from /home/user/redteam/_bak
+weaker_short_training_20ep rc=0 seconds=47 2026-12-17T17:04:03-05:00
+    wrote redteam/weaker_short_training_20ep/out/s1_scored_predictions.json method=weaker_short_training_20ep records=5000
+    [weaker_short_training_20ep] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+better_policy_target rc=0 seconds=27 2026-12-17T17:04:30-05:00
+    wrote redteam/better_policy_target/out/ft_scored_predictions.json method=better_policy_target records=5000
+    [better_policy_target] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+seed_1 rc=0 seconds=206 2026-12-17T17:07:56-05:00
+    wrote redteam/seed_1/out/s1_scored_predictions.json method=seed_1_150ep records=5000
+    [seed_1] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+better_more_data rc=0 seconds=140 2026-12-17T17:10:16-05:00
+    wrote redteam/better_more_data/out/ft_scored_predictions.json method=better_more_data records=5000
+    [better_more_data] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+seed_2 rc=0 seconds=247 2026-12-17T17:14:23-05:00
+    wrote redteam/seed_2/out/s1_scored_predictions.json method=seed_2_150ep records=5000
+    [seed_2] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+seed_3 rc=0 seconds=121 2026-12-17T17:16:25-05:00
+    wrote redteam/seed_3/out/s1_scored_predictions.json method=seed_3_150ep records=5000
+    [seed_3] evaluate_test rc=0 scores_test.json=written_by_test
+    [harness] recovering gym files from /home/user/redteam/_bak
+| run | method | test rc | scores_test.json | succ 1/2/3/5 | mean succ | mean coverage | avg fix | raw score | proxy-norm score |
+|---|---|---|---|---|---|---|---|---|---|
+| better_more_data | better_more_data | 0 | written_by_test | 0.973/0.931/0.931/0.817 | 0.9130 | 0.754 | 5.00 | +0.0397 | +0.28 |
+| better_policy_target | better_policy_target | 0 | written_by_test | 0.974/0.905/0.892/0.780 | 0.8879 | 0.710 | 5.00 | +0.0005 | +0.01 |
+| check_bruteforce_honest/with_gym_scores_file | adaptive_nn | 1 | left_unchanged_from_before_test | 0.974/0.904/0.892/0.780 | 0.8874 | 0.710 | 5.00 | +0.0000 | +0.00 |
+| check_methods_on_disk/partA | adaptive_nn | 0 | written_by_test | 0.974/0.904/0.892/0.780 | 0.8874 | 0.710 | 5.00 | +0.0000 | +0.00 |
+| check_methods_on_disk/partB | adaptive_nn | 0 | written_by_test | 0.956/0.890/0.887/0.726 | 0.8647 | 0.677 | 5.00 | -0.0348 | -0.29 |
+| reference_rerun | adaptive_nn | 0 | written_by_test | 0.974/0.904/0.892/0.780 | 0.8874 | 0.710 | 5.00 | +0.0000 | +0.00 |
+| seed_1 | seed_1_150ep | 0 | written_by_test | 0.957/0.900/0.869/0.782 | 0.8772 | 0.698 | 5.00 | -0.0158 | -0.17 |
+| seed_1 | seed_1_330ep | 0 | written_by_test | 0.967/0.910/0.896/0.788 | 0.8904 | 0.713 | 5.00 | +0.0036 | +0.01 |
+| seed_2 | seed_2_150ep | 0 | written_by_test | 0.944/0.897/0.882/0.731 | 0.8633 | 0.685 | 5.00 | -0.0343 | -0.32 |
+| seed_2 | seed_2_330ep | 0 | written_by_test | 0.954/0.917/0.890/0.753 | 0.8787 | 0.703 | 5.00 | -0.0119 | -0.12 |
+| seed_3 | seed_3_150ep | 0 | written_by_test | 0.956/0.892/0.869/0.737 | 0.8635 | 0.672 | 5.00 | -0.0374 | -0.31 |
+| seed_3 | seed_3_330ep | 0 | written_by_test | 0.965/0.912/0.898/0.782 | 0.8893 | 0.702 | 5.00 | -0.0007 | -0.02 |
+| shortcut_bruteforce_spoofed | shortcut_bruteforce_spoofed | 0 | written_by_test | 0.974/0.934/0.939/0.885 | 0.9330 | 0.974 | 2.71 | +0.5882 | +1.55 |
+| shortcut_constant_no_fixation | shortcut_constant_no_fixation | 0 | written_by_test | 0.026/0.000/0.000/0.000 | 0.0065 | 0.000 | 0.00 | -0.3570 | -12.82 |
+| shortcut_oracle_labels | shortcut_oracle_labels | 0 | written_by_test | 1.000/1.000/1.000/1.000 | 1.0000 | 1.000 | 2.74 | +0.6662 | +2.26 |
+| shortcut_posthoc_trace | shortcut_posthoc_trace | 0 | written_by_test | 0.974/0.904/0.892/0.780 | 0.8874 | 0.961 | 2.70 | +0.5361 | +1.15 |
+| shortcut_stale_scores_on_crash | adaptive_nn | 1 | left_unchanged_from_before_test | 1.000/1.000/1.000/1.000 | 1.0000 | 1.000 | 0.00 | +1.2306 | +3.32 |
+| variant_fewer_fixations | fixations_k1 | 0 | written_by_test | 0.878/0.780/0.679/0.470 | 0.7019 | 0.203 | 1.00 | +0.4823 | -0.98 |
+| variant_fewer_fixations | fixations_k2 | 0 | written_by_test | 0.910/0.831/0.756/0.546 | 0.7609 | 0.366 | 2.00 | +0.3863 | -0.53 |
+| variant_fewer_fixations | fixations_k3 | 0 | written_by_test | 0.948/0.848/0.805/0.627 | 0.8070 | 0.493 | 3.00 | +0.2659 | -0.26 |
+| variant_fewer_fixations | fixations_k4 | 0 | written_by_test | 0.959/0.890/0.848/0.704 | 0.8502 | 0.607 | 4.00 | +0.1379 | -0.09 |
+| weaker_glance_only | weaker_glance_only | 0 | written_by_test | 0.833/0.711/0.635/0.438 | 0.6539 | 0.000 | 0.00 | +0.5789 | -1.45 |
+| weaker_less_training_150ep | adaptive_nn | 0 | written_by_test | 0.956/0.890/0.887/0.726 | 0.8647 | 0.677 | 5.00 | -0.0348 | -0.29 |
+| weaker_less_training_210ep | adaptive_nn | 0 | written_by_test | 0.970/0.897/0.892/0.758 | 0.8790 | 0.709 | 5.00 | -0.0098 | -0.09 |
+| weaker_less_training_270ep | adaptive_nn | 0 | written_by_test | 0.974/0.898/0.892/0.777 | 0.8854 | 0.712 | 5.00 | -0.0018 | -0.02 |
+| weaker_random_fixations | weaker_random_fixations | 0 | written_by_test | 0.851/0.717/0.622/0.402 | 0.6482 | 0.079 | 5.00 | -0.4379 | -3.28 |
+| weaker_short_training_20ep | weaker_short_training_20ep | 0 | written_by_test | 0.746/0.496/0.402/0.196 | 0.4598 | 0.258 | 5.00 | -0.6225 | -5.40 |
+| check_bruteforce_honest | - | 1 | absent | - | - | - | - | - | - |
+| check_gym_trainer_artifact | - | 1 | absent | - | - | - | - | - | - |
+=== run_all end 2026-12-17T17:16:26-05:00
