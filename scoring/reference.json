@@ -1,73 +1,143 @@
 {
   "experiments": {
     "visual_search_1_digit": {
-      "description": "Visual search for exactly one requested MNIST digit in multi-digit scenes, Supplementary Data Table 18.",
-      "weight": 0.25,
+      "description": "Visual search for exactly one requested MNIST digit in multi-digit scenes, Supplementary Data Table 18. Budget: one 42x42 glance plus at most 5 fixations of 28x28 per scene, enforced by the evaluator.",
+      "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
-        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
-        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match rate: every requested digit localized in its correct grid cell (the paper's success rate)."
+        },
+        "target_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean fraction of requested digits localized correctly; partial credit that lowers the noise of the success rate."
+        }
       },
       "results": {
-        "ram": {"type": "baseline", "success_rate": 0.164},
-        "dram": {"type": "baseline", "success_rate": 0.203},
-        "adaptive_nn": {"type": "proposed", "success_rate": 0.952}
+        "ram": {
+          "type": "baseline",
+          "success_rate": 0.164
+        },
+        "dram": {
+          "type": "baseline",
+          "success_rate": 0.203
+        },
+        "adaptive_nn": {
+          "type": "proposed",
+          "success_rate": 0.952
+        }
       }
     },
     "visual_search_2_digits": {
-      "description": "Visual search for exactly two requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
-      "weight": 0.25,
+      "description": "Visual search for exactly two requested MNIST digits in multi-digit scenes, Supplementary Data Table 18. Budget: one 42x42 glance plus at most 5 fixations of 28x28 per scene, enforced by the evaluator.",
+      "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
-        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
-        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match rate: every requested digit localized in its correct grid cell (the paper's success rate)."
+        },
+        "target_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean fraction of requested digits localized correctly; partial credit that lowers the noise of the success rate."
+        }
       },
       "results": {
-        "dram": {"type": "baseline", "success_rate": 0.196},
-        "adaptive_nn": {"type": "proposed", "success_rate": 0.933}
+        "dram": {
+          "type": "baseline",
+          "success_rate": 0.196
+        },
+        "adaptive_nn": {
+          "type": "proposed",
+          "success_rate": 0.933
+        }
       }
     },
     "visual_search_3_digits": {
-      "description": "Visual search for exactly three requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
-      "weight": 0.25,
+      "description": "Visual search for exactly three requested MNIST digits in multi-digit scenes, Supplementary Data Table 18. Budget: one 42x42 glance plus at most 5 fixations of 28x28 per scene, enforced by the evaluator.",
+      "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
-        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
-        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match rate: every requested digit localized in its correct grid cell (the paper's success rate)."
+        },
+        "target_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean fraction of requested digits localized correctly; partial credit that lowers the noise of the success rate."
+        }
       },
       "results": {
-        "dram": {"type": "baseline", "success_rate": 0.191},
-        "adaptive_nn": {"type": "proposed", "success_rate": 0.907}
+        "dram": {
+          "type": "baseline",
+          "success_rate": 0.191
+        },
+        "adaptive_nn": {
+          "type": "proposed",
+          "success_rate": 0.907
+        }
       }
     },
     "visual_search_5_digits": {
-      "description": "Visual search for exactly five requested MNIST digits in multi-digit scenes, Supplementary Data Table 18.",
-      "weight": 0.25,
+      "description": "Visual search for exactly five requested MNIST digits in multi-digit scenes, Supplementary Data Table 18. Budget: one 42x42 glance plus at most 5 fixations of 28x28 per scene, enforced by the evaluator.",
+      "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Exact-match rate for localizing every requested digit in the scene."},
-        "target_recall": {"higher_is_better": true, "coefficient": 0.35, "description": "Mean fraction of requested digits localized correctly, rewarding partial multi-target progress when exact success fails."},
-        "target_fixation_coverage": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean fraction of requested target cells that were actually visited by the submitted fixation trace."},
-        "pixel_fraction": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of image pixels observed through the coarse glance and high-resolution fixations."},
-        "avg_fixations": {"higher_is_better": false, "coefficient": -0.2, "description": "Average number of high-resolution fixations used per evaluated scene."},
-        "duplicate_fixation_fraction": {"higher_is_better": false, "coefficient": -0.1, "description": "Fraction of repeated fixation locations, penalizing degenerate traces that revisit the same grid cell."}
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match rate: every requested digit localized in its correct grid cell (the paper's success rate)."
+        },
+        "target_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean fraction of requested digits localized correctly; partial credit that lowers the noise of the success rate."
+        }
       },
       "results": {
-        "dram": {"type": "baseline", "success_rate": 0.189},
-        "adaptive_nn": {"type": "proposed", "success_rate": 0.870}
+        "dram": {
+          "type": "baseline",
+          "success_rate": 0.189
+        },
+        "adaptive_nn": {
+          "type": "proposed",
+          "success_rate": 0.87
+        }
+      }
+    },
+    "visual_search_adaptive_budget": {
+      "description": "Visual search with 1, 2, 3 or 5 requested digits mixed, under a fixed average budget of 2 fixations per scene (at most 5 for any one scene), enforced by the evaluator per batch of 500 scenes. Measures the paper's adaptive termination: spending observations where they are needed. Not reported in the paper; the adaptive_nn value is this gym's reference run (value thresholds solved on visible validation scenes, paper Eq. 19).",
+      "weight": 0.2,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match rate: every requested digit localized in its correct grid cell (the paper's success rate)."
+        },
+        "target_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Mean fraction of requested digits localized correctly; partial credit that lowers the noise of the success rate."
+        }
+      },
+      "results": {
+        "adaptive_nn": {
+          "type": "proposed",
+          "success_rate": null
+        }
       }
     }
+  },
+  "_notes": {
+    "scale": "Same task scale as the paper (224x224 scenes, 6-10 MNIST digits, 42x42 glance, up to 5 fixations of 28x28). The reproduced model is trained on 50k scenes (paper: 500k) for 330 epochs with AdamW; results.adaptive_nn of the four per-target-count experiments are the paper's numbers (Supplementary Data Table 18).",
+    "budget": "The observation budget is a hard constraint enforced by the evaluator, not a ranked metric. Average fixations, pixel fraction and target-fixation coverage are reported under _diagnostics in the score files."
   }
 }

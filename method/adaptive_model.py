@@ -150,3 +150,46 @@ class AdaptiveSearchNet(nn.Module):
             "cells": cells,
             "reg_logits": reg_logits,
         }
+
+    # ------------------------------------------------------------------
+    # Step-wise inference. Same computation as forward(sample=False), but the
+    # fixation crops come from outside (the evaluation environment), and each
+    # scene can stop on its own. All operations are per-sample, so running a
+    # step on a subset of scenes gives the same result as on the full batch.
+    # ------------------------------------------------------------------
+
+    @torch.no_grad()
+    def begin(self, glance: torch.Tensor, target_mask: torch.Tensor) -> dict[str, torch.Tensor]:
+        """Initial internal state s_0 from the coarse glance (B,1,42,42) and the task prompt."""
+        grid_feats = self.glance_net(glance)
+        prompt = self.prompt(target_mask)
+        state = torch.tanh(grid_feats.mean(dim=1) + prompt)
+        reg_logits = self.cell_digit_head(grid_feats).transpose(1, 2).contiguous()
+        return {
+            "grid_feats": grid_feats,
+            "prompt": prompt,
+            "state": state,
+            "evidence": reg_logits.clone(),
+            "logits": reg_logits.clone(),  # answer if the scene stops before any fixation
+            "visited": torch.zeros(glance.shape[0], self.num_cells, dtype=torch.bool, device=glance.device),
+        }
+
+    @torch.no_grad()
+    def propose(self, st: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor]:
+        """Policy logits over unvisited cells and the value V(s_t) for every scene."""
+        policy_context = torch.tanh(st["grid_feats"] + st["state"][:, None, :] + st["prompt"][:, None, :])
+        policy_logits = self.policy_cell(policy_context).squeeze(-1).masked_fill(st["visited"], -1e9)
+        value = self.value(st["state"]).squeeze(-1)
+        return policy_logits, value
+
+    @torch.no_grad()
+    def observe(self, st: dict[str, torch.Tensor], idx: torch.Tensor, cells: torch.Tensor, patches: torch.Tensor) -> None:
+        """Update scenes `idx` with fixation crops `patches` (n,1,28,28) taken at grid `cells`."""
+        local = self.perception_net(patches)
+        state = self.state_update(local + self.cell_pos(cells), st["state"][idx])
+        evidence = st["evidence"][idx]
+        evidence.scatter_(2, cells[:, None, None].expand(-1, 10, 1), self.cell_digit_head(local).unsqueeze(-1))
+        st["state"][idx] = state
+        st["evidence"][idx] = evidence
+        st["logits"][idx] = evidence + 0.1 * self._logits_from_state(state)
+        st["visited"][idx, cells] = True

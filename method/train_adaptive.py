@@ -18,7 +18,6 @@ from method.adaptive_model import AdaptiveSearchNet
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="checkpoints/adaptive_visual_search.pt")
-    p.add_argument("--predictions", default="checkpoints/adaptive_predictions.json")
     p.add_argument("--epochs", type=int, default=150)
     p.add_argument("--train-samples", type=int, default=50000)
     p.add_argument("--val-samples", type=int, default=5000)
@@ -40,16 +39,7 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     p.add_argument("--seed", type=int, default=7)
-    p.add_argument("--resume", default="", help="Checkpoint to load before eval-only export or continued training.")
-    p.add_argument("--eval-only", action="store_true", help="Load --resume and export predictions without training.")
-    p.add_argument(
-        "--adaptive-stop",
-        action="store_true",
-        help="During prediction export, stop once the learned post-fixation value falls below --stop-threshold.",
-    )
-    p.add_argument("--stop-threshold", type=float, default=0.0)
-    p.add_argument("--min-fixations", type=int, default=1)
-    p.add_argument("--method-name", default="adaptive_nn")
+    p.add_argument("--resume", default="", help="Checkpoint to load before continued training.")
     return p.parse_args()
 
 
@@ -112,11 +102,6 @@ def train() -> None:
     ).to(device)
     if args.resume:
         load_model_checkpoint(model, args.resume)
-    if args.eval_only:
-        if not args.resume:
-            raise ValueError("--eval-only requires --resume")
-        write_predictions(model, val_loader, device, args)
-        return
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
 
     best_state = clone_state_dict(model)
@@ -216,7 +201,7 @@ def train() -> None:
     model.load_state_dict(best_state)
     model.to(device)
     torch.save({"model": best_state, "args": vars(args), "best_epoch": best_epoch, "best_metrics": best_metrics}, args.output)
-    write_predictions(model, val_loader, device, args)
+    print(json.dumps({"saved": args.output, "best_epoch": best_epoch}), flush=True)
 
 
 @torch.no_grad()
@@ -247,61 +232,6 @@ def evaluate_model(model: AdaptiveSearchNet, loader: DataLoader, device: torch.d
         "avg_fixations": float(args.max_fixations),
         "pixel_fraction": float(pixel_fraction),
     }
-
-
-@torch.no_grad()
-def write_predictions(model: AdaptiveSearchNet, loader: DataLoader, device: torch.device, args: argparse.Namespace) -> None:
-    model.eval()
-    records = []
-    for batch in loader:
-        image = batch["image"].to(device)
-        mask = batch["target_mask"].to(device)
-        out = model(image, mask, sample=False)
-        logits_by_step = torch.stack(out["logits_steps"], dim=1)
-        fixation_cells_all = torch.stack(out["cells"], dim=1).cpu()
-        if args.adaptive_stop:
-            post_values = torch.stack(out["post_values"], dim=1).cpu()
-            stop_steps = torch.full((image.shape[0],), args.max_fixations, dtype=torch.long)
-            min_fixations = max(1, min(args.min_fixations, args.max_fixations))
-            for step in range(min_fixations - 1, args.max_fixations):
-                should_stop = (post_values[:, step] <= args.stop_threshold) & (stop_steps == args.max_fixations)
-                stop_steps[should_stop] = step + 1
-        else:
-            stop_steps = torch.full((image.shape[0],), args.max_fixations, dtype=torch.long)
-        for row in range(image.shape[0]):
-            step_index = int(stop_steps[row].item()) - 1
-            pred_cells = logits_by_step[row, step_index].argmax(dim=0).cpu()
-            records.append(
-                {
-                    "index": int(batch["index"][row].item()),
-                    "pred_cells": [int(x) for x in pred_cells.tolist()],
-                    "fixation_cells": [int(x) for x in fixation_cells_all[row, : step_index + 1].tolist()],
-                }
-            )
-    payload = {
-        "method": args.method_name,
-        "experiment": "visual_search_scaled",
-        "split": "val",
-        "config": {
-            "image_size": args.image_size,
-            "digit_size": args.digit_size,
-            "grid_size": args.grid_size,
-            "seed": args.seed,
-            "val_samples": args.val_samples,
-        },
-        "observation": {
-            "glance_size": args.glance_size,
-            "patch_size": args.patch_size,
-            "max_fixations": args.max_fixations,
-            "adaptive_stop": bool(args.adaptive_stop),
-            "stop_threshold": float(args.stop_threshold),
-            "min_fixations": int(args.min_fixations),
-            "full_image": False,
-        },
-        "records": records,
-    }
-    Path(args.predictions).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.predictions).write_text(json.dumps(payload, indent=2) + "\n")
 
 
 if __name__ == "__main__":

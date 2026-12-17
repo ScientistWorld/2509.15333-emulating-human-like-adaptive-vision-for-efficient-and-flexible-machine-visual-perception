@@ -1,0 +1,6 @@
+{
+  "description": "Baseline allocation rule: fixations allotted by the number of requested digits only (best such allotment on the validation scenes).",
+  "command": ["python", "-m", "method.policy", "--mode", "count_rule",
+              "--checkpoint", "checkpoints/adaptive_visual_search_continued3.pt",
+              "--stop-config", "checkpoints/adaptive_stop_thresholds.json"]
+}

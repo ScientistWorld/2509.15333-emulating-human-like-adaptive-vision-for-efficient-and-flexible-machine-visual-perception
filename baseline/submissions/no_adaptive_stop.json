@@ -1,0 +1,5 @@
+{
+  "description": "Ablation baseline: the reproduced model without adaptive termination; under a fixed average budget every scene gets the same number of fixations.",
+  "command": ["python", "-m", "method.policy", "--mode", "fixed",
+              "--checkpoint", "checkpoints/adaptive_visual_search_continued3.pt"]
+}

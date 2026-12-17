@@ -84,3 +84,14 @@ Final verification on 2026-06-25 regenerated `scoring/scores.json` from the save
 - The paper uses PPO/GAE for the self-rewarding RL step. The reproduction implements the same self-reward idea with sampled sequential fixations, differential task-loss rewards, learned value estimates, entropy regularization, and policy-gradient returns rather than a full PPO update.
 - The paper parameterizes fixation location with a Gaussian policy. The reproduction uses a categorical policy over the natural 8x8 grid cells created by 28x28 MNIST digit placements.
 - The published `scoring/scores.json` uses a fixed five-fixation budget for all samples. The code supports value-based adaptive stopping, but no threshold-sweep artifact was verified for final scoring.
+
+## Iteration 11 (hardening, 2026-12-17)
+
+The red-team audit (`REDTEAM.md`) showed the artifact-based hidden test could be beaten without solving the task: regenerable answers, a self-reported fixation trace, and ranked cost terms that paid for not searching. The evaluation is now interactive:
+
+- methods register a command in `submissions/`;
+- the evaluators serve them only the glance and the crops they request, over `data/search_client.py`;
+- the evaluators enforce the observation budget;
+- the hidden test's scenes come from a secret seed in `eval/test/`.
+
+The adaptive-termination half of the method (value thresholds solved on validation scenes, `method/calibrate_stop.py`) is now implemented and scored in a new fixed-budget experiment. See `HARDENING.md`.

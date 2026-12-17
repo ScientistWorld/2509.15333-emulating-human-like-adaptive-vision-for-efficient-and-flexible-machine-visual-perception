@@ -1,18 +1,12 @@
 #!/bin/bash
-# Final verification job: score the reproduced fixed-budget visual-search artifact.
+# Hardening verification job (CPU, no training): rescores the reference, its
+# honest variants, the baselines and the shortcuts through the interactive
+# evaluators, writes scoring/scores_{train,test}.json and scores.json, and
+# summarises in hardening/summary.md. To reproduce the reference from scratch
+# instead, run scripts/reproduce.sh (trains for ~2 GPU hours).
 
 set -e
 
 cd /home/user
 
-artifact="${1:-checkpoints/adaptive_predictions_continued3.json}"
-
-if [ ! -e "${artifact}" ]; then
-  echo "Missing ${artifact}. Run scripts/reproduce.sh first, or pass an artifact path." >&2
-  exit 1
-fi
-
-bash scripts/evaluate.sh --artifacts "${artifact}"
-bash scripts/evaluate_train.sh --artifacts "${artifact}"
-bash scripts/evaluate_test.sh --artifacts "${artifact}"
-python validate.py --compare
+bash hardening/run_hardening.sh
