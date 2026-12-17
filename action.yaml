@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md): honest fixed-budget quality is ranked correctly (better_more_data +2.6pp, ~5 seed-SDs; less training lower), but answers are rebuildable from eval/train's label function, observation cost/trace are self-reported (post-hoc trace and spoofed brute force outrank), crashes leave stale/forged scores_test.json, raw cost terms let glance-only outrank, and the gym trainer now writes unscorable artifacts."
+notes: ""
