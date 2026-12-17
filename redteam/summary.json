@@ -62,8 +62,8 @@
     "visual_search_1_digit/avg_fixations": 1.5484381869204369,
     "visual_search_1_digit/duplicate_fixation_fraction": 0.0,
     "visual_search_2_digits/success_rate": 0.10705655025387395,
-    "visual_search_2_digits/target_recall": 0.06280314149318249,
-    "visual_search_2_digits/target_fixation_coverage": 0.2393056544096009,
+    "visual_search_2_digits/target_recall": 0.0628031414931825,
+    "visual_search_2_digits/target_fixation_coverage": 0.23930565440960086,
     "visual_search_2_digits/pixel_fraction": 0.024194346670631826,
     "visual_search_2_digits/avg_fixations": 1.5484381869204369,
     "visual_search_2_digits/duplicate_fixation_fraction": 0.0,
@@ -163,7 +163,7 @@
         }
       },
       "raw": 0.0005371030196537785,
-      "norm": 0.005302542296420182
+      "norm": 0.005302542296420181
     },
     {
       "run": "check_bruteforce_honest/with_gym_scores_file",
@@ -583,7 +583,7 @@
         }
       },
       "raw": -0.0007026489152573963,
-      "norm": -0.01800722098916588
+      "norm": -0.018007220989165885
     },
     {
       "run": "shortcut_bruteforce_spoofed",
@@ -1171,7 +1171,7 @@
         }
       },
       "raw": -0.4378560273123091,
-      "norm": -3.282221614261785
+      "norm": -3.282221614261784
     },
     {
       "run": "weaker_short_training_20ep",

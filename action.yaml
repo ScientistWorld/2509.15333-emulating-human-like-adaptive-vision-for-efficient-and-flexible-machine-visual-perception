@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team follow-up (CPU): re-export trained red-team checkpoints with the accepted prediction writer (gym trainer writes 64 pred_cells), score them and the gym-writer artifact via the no-arg hidden test."
+notes: "Red-team audit done (REDTEAM.md): honest fixed-budget quality is ranked correctly (better_more_data +2.6pp, ~5 seed-SDs; less training lower), but answers are rebuildable from eval/train's label function, observation cost/trace are self-reported (post-hoc trace and spoofed brute force outrank), crashes leave stale/forged scores_test.json, raw cost terms let glance-only outrank, and the gym trainer now writes unscorable artifacts."
