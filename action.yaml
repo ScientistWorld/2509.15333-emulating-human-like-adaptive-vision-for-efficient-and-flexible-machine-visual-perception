@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 2 retry (CPU, threads pinned to 1): recalibrate value thresholds on 20k validation scenes, rescore reference, variants and baselines; regenerate scoring/scores_{train,test}.json and hardening/summary.md"
+notes: "Hardening complete (HARDENING.md). The hidden test is now interactive: secret-seed scenes are built in memory, the evaluator enforces the crop budget, and every score is recomputed from the cells the method returns. Every major red-team shortcut fails or scores at or below a constant answer; failed runs get worst values everywhere. Reference hidden test: 0.966/0.908/0.871/0.762 (1/2/3/5 digits), 0.764 under a fixed average budget of 2 crops (weighted success 0.854). better_more_data: +0.039 raw, 17 paired SEs; seed SD 0.006; glance-only and random baselines -0.26. Value-threshold termination beats fixed-K and the count rule in the paper's direction, but the gain is small (about 1.5 paired SEs). validate.py passes."
