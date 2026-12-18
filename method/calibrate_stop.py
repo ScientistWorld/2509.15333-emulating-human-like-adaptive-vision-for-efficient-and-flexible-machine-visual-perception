@@ -52,6 +52,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--population", type=int, default=96)
     p.add_argument("--levels", type=int, default=49, help="Quantile levels per threshold (plus never/always stop).")
     p.add_argument("--ga-seed", type=int, default=0)
+    p.add_argument("--threads", type=int, default=1, help="CPU threads for torch (avoid oversubscribing small allocations).")
     return p.parse_args()
 
 
@@ -91,6 +92,8 @@ def rollouts(model, loader, device, max_fix: int):
             model.observe(st, idx, cell, patches)
             c_rows.append(success())
             r_rows.append(frac_correct())
+        if len(values) % 10 == 0:
+            print(f"rollouts: {len(values) * n} scenes", flush=True)
         values.append(torch.stack(v_rows, dim=1).cpu())
         correct.append(torch.stack(c_rows, dim=1).cpu())
         recall.append(torch.stack(r_rows, dim=1).cpu())
@@ -210,6 +213,8 @@ def solve(prob: Problem, budget: float, args, rng: np.random.Generator):
 def main() -> None:
     args = parse_args()
     device = torch.device(args.device)
+    if args.threads > 0:
+        torch.set_num_threads(args.threads)
     torch.manual_seed(0)
     model = load_model(args.checkpoint, device)
     cfg = SearchConfig(
@@ -230,7 +235,7 @@ def main() -> None:
         "val_success_by_fixations": [float(S[:, k].mean()) for k in range(prob.T + 1)],
         "budgets": {},
     }
-    print(f"val success after k=0..{prob.T} fixations: " + " ".join(f"{s:.4f}" for s in out["val_success_by_fixations"]))
+    print(f"val success after k=0..{prob.T} fixations: " + " ".join(f"{s:.4f}" for s in out["val_success_by_fixations"]), flush=True)
     for budget in args.budgets:
         target = budget * 0.99
         ind = solve(prob, target, args, rng)
