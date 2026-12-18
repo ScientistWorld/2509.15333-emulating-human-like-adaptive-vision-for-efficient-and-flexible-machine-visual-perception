@@ -30,9 +30,9 @@
     },
     "visual_search_adaptive_budget": {
       "adaptive_nn": {
-        "avg_fixations": 1.95425,
-        "pixel_fraction": 0.06569140625,
-        "target_fixation_coverage": 0.2974583333333333
+        "avg_fixations": 1.952,
+        "pixel_fraction": 0.06565625,
+        "target_fixation_coverage": 0.29971666666666663
       }
     }
   },
@@ -95,8 +95,8 @@
       "_slice": "test",
       "results": {
         "adaptive_nn": {
-          "success_rate": 0.76675,
-          "target_recall": 0.884075
+          "success_rate": 0.76375,
+          "target_recall": 0.88425
         }
       }
     }
