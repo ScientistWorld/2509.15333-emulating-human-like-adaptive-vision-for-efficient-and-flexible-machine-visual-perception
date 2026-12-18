@@ -113,7 +113,7 @@
       }
     },
     "visual_search_adaptive_budget": {
-      "description": "Visual search with 1, 2, 3 or 5 requested digits mixed, under a fixed average budget of 2 fixations per scene (at most 5 for any one scene), enforced by the evaluator per batch of 500 scenes. Measures the paper's adaptive termination: spending observations where they are needed. Not reported in the paper; the adaptive_nn value is this gym's reference run (value thresholds solved on visible validation scenes, paper Eq. 19).",
+      "description": "Visual search with 1, 2, 3 or 5 requested digits mixed, under a fixed average budget of 2 fixations per scene (at most 5 for any one scene), enforced by the evaluator per batch of 500 scenes. Measures adaptive termination: spending observations where they are needed. Not reported in the paper; both values are this gym's hidden-test runs of the same reproduced model (adaptive_nn: value-threshold stopping with thresholds solved on visible validation scenes, paper Eq. 19; fixed_2_fixations: every scene stops after 2 fixations).",
       "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
@@ -129,9 +129,15 @@
         }
       },
       "results": {
+        "fixed_2_fixations": {
+          "type": "baseline",
+          "success_rate": 0.756,
+          "target_recall": 0.898
+        },
         "adaptive_nn": {
           "type": "proposed",
-          "success_rate": null
+          "success_rate": 0.764,
+          "target_recall": 0.884
         }
       }
     }

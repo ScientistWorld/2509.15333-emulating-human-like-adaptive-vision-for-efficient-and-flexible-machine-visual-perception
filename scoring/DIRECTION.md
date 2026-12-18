@@ -15,7 +15,7 @@ Stay in the active-perception family. Open directions include:
 - when the system stops, and how a shared budget is allocated across scenes;
 - training recipe and scale on the provided generator.
 
-The reference solves the per-target-count experiments at 0.97, 0.90, 0.89 and 0.78 success, and leaves room under the fixed average budget.
+On the hidden test the reference reaches 0.97, 0.91, 0.87 and 0.76 success for 1, 2, 3 and 5 requested digits, and 0.76 under the fixed average budget. The 5-digit and fixed-budget settings have the most room. Differences of about 0.006 in the weighted rank are seed noise.
 
 ## Out of Bounds
 These sidestep the research question:

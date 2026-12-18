@@ -72,3 +72,9 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
+
+### [2026-12-18 03:00] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`). The evaluation is now interactive: methods get only the glance and the crops they request, under a budget the evaluator enforces. The hidden scenes come from a secret seed, and every scored number is recomputed in the evaluator.
+- Same checkpoint, scored on 4,000 secret scenes per experiment: 0.966 / 0.908 / 0.871 / 0.762 success for 1/2/3/5 requested digits (paper AdaptiveNN 0.952 / 0.933 / 0.907 / 0.870; RAM/DRAM 0.16–0.20). In-gym glance-only and random-fixation baselines: 0.63 weighted success, against 0.85 for the reference.
+- The paper's value-threshold termination (Eq. 19, genetic-algorithm thresholds) is now implemented and scored under a fixed average budget of 2 crops per scene. It reaches 0.764, ahead of fixed-K=2 (0.756) and a count rule (0.760); the gain is small (about 1.5 paired SEs).
+- Milestone stays `core_claim_plus`: all four Table-18 settings, plus the termination claim in the paper's direction.

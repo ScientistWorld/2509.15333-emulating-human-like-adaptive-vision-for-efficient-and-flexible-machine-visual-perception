@@ -5,7 +5,7 @@ Every target is scored by `bash scripts/evaluate_train.sh` (visible scenes) and 
 ## Primary: visual_search_1_digit
 Exact localization of one requested digit class, at most 5 high-resolution crops per scene.
 - **Metric**: `success_rate`; supporting `target_recall`
-- **Constraint (enforced, not ranked)**: one 42x42 glance plus at most five 28x28 crops per scene (pixel fraction at most 0.1125). Exceeding it fails the run.
+- **Constraint (enforced, not ranked)**: one 42x42 glance plus at most five 28x28 crops per scene (pixel fraction at most 0.113). Exceeding it fails the run.
 - **Paper**: AdaptiveNN 0.952, DRAM 0.203, RAM 0.164
 
 ## Primary: visual_search_2_digits

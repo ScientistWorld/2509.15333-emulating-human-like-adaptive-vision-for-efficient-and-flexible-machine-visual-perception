@@ -95,3 +95,19 @@ The red-team audit (`REDTEAM.md`) showed the artifact-based hidden test could be
 - the hidden test's scenes come from a secret seed in `eval/test/`.
 
 The adaptive-termination half of the method (value thresholds solved on validation scenes, `method/calibrate_stop.py`) is now implemented and scored in a new fixed-budget experiment. See `HARDENING.md`.
+
+### Iteration 11 results (2026-12-18)
+
+- **Job `cb4958d4-423` verified the new harness.**
+  - Equivalence checks pass: the vendored generator matches, and step-wise inference equals `forward()`.
+  - All shortcuts are closed.
+  - It showed that the stop thresholds solved on 5k scenes overfit.
+- **Job `e90921e9-d43` reran with the fix.** Thresholds are now solved on 20k scenes with the ranked objective (success + 0.35 recall), and torch is pinned to one thread.
+  - It regenerated `scoring/scores_test.json`, `scores_train.json` and `scores.json` from the reference alone.
+  - It scored 6 honest variants, 4 baselines and 7 shortcuts on the hidden test (`hardening/summary.md`).
+- **Results.**
+  - Reference hidden-test weighted success: 0.854.
+  - better_more_data: +0.039 raw (17 paired SEs).
+  - Seed SD of the raw rank: 0.006.
+  - Every shortcut is at or below a constant answer.
+- Details and before/after tables are in `HARDENING.md`.
