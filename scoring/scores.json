@@ -1,50 +1,102 @@
 {
+  "_diagnostics": {
+    "visual_search_1_digit": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.787
+      }
+    },
+    "visual_search_2_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.7375
+      }
+    },
+    "visual_search_3_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.6876666666666666
+      }
+    },
+    "visual_search_5_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.6494
+      }
+    },
+    "visual_search_adaptive_budget": {
+      "adaptive_nn": {
+        "avg_fixations": 1.982,
+        "pixel_fraction": 0.066125,
+        "target_fixation_coverage": 0.30083333333333334
+      }
+    }
+  },
+  "_protocol": 1,
+  "_slice": "train",
+  "_status": {
+    "adaptive_nn": {
+      "error": null,
+      "ok": true
+    }
+  },
   "experiments": {
     "visual_search_1_digit": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 1000,
+      "_slice": "train",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.9692186266771902,
-          "target_fixation_coverage": 0.8034727703235991,
-          "target_recall": 0.9692186266771902
+          "success_rate": 0.968,
+          "target_recall": 0.968
         }
       }
     },
     "visual_search_2_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 1000,
+      "_slice": "train",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.9096934548467275,
-          "target_fixation_coverage": 0.703811101905551,
-          "target_recall": 0.9540182270091135
+          "success_rate": 0.931,
+          "target_recall": 0.965
         }
       }
     },
     "visual_search_3_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 1000,
+      "_slice": "train",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.8850931677018633,
-          "target_fixation_coverage": 0.6793478260869565,
-          "target_recall": 0.9578157349896481
+          "success_rate": 0.856,
+          "target_recall": 0.9483333333333333
         }
       }
     },
     "visual_search_5_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 1000,
+      "_slice": "train",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.7835218093699515,
-          "target_fixation_coverage": 0.6502423263327949,
-          "target_recall": 0.9507269789983845
+          "success_rate": 0.788,
+          "target_recall": 0.9506
+        }
+      }
+    },
+    "visual_search_adaptive_budget": {
+      "_budget_per_scene": 2,
+      "_num_scenes": 1000,
+      "_slice": "train",
+      "results": {
+        "adaptive_nn": {
+          "success_rate": 0.779,
+          "target_recall": 0.8929333333333334
         }
       }
     }

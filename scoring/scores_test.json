@@ -1,58 +1,102 @@
 {
-  "_artifact_paths": {
-    "adaptive_nn": "checkpoints/adaptive_predictions_continued3.json"
+  "_diagnostics": {
+    "visual_search_1_digit": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.80925
+      }
+    },
+    "visual_search_2_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.726375
+      }
+    },
+    "visual_search_3_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.6893333333333332
+      }
+    },
+    "visual_search_5_digits": {
+      "adaptive_nn": {
+        "avg_fixations": 5.0,
+        "pixel_fraction": 0.11328125,
+        "target_fixation_coverage": 0.6512
+      }
+    },
+    "visual_search_adaptive_budget": {
+      "adaptive_nn": {
+        "avg_fixations": 1.95425,
+        "pixel_fraction": 0.06569140625,
+        "target_fixation_coverage": 0.2974583333333333
+      }
+    }
   },
+  "_protocol": 1,
   "_slice": "test",
+  "_status": {
+    "adaptive_nn": {
+      "error": null,
+      "ok": true
+    }
+  },
   "experiments": {
     "visual_search_1_digit": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 4000,
       "_slice": "test",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.9741641337386018,
-          "target_fixation_coverage": 0.8069908814589666,
-          "target_recall": 0.9741641337386018
+          "success_rate": 0.9655,
+          "target_recall": 0.9655
         }
       }
     },
     "visual_search_2_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 4000,
       "_slice": "test",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.9035532994923858,
-          "target_fixation_coverage": 0.6962774957698815,
-          "target_recall": 0.9500846023688664
+          "success_rate": 0.90825,
+          "target_recall": 0.952625
         }
       }
     },
     "visual_search_3_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 4000,
       "_slice": "test",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.8915470494417863,
-          "target_fixation_coverage": 0.6788942052099963,
-          "target_recall": 0.9617224880382772
+          "success_rate": 0.871,
+          "target_recall": 0.9533333333333333
         }
       }
     },
     "visual_search_5_digits": {
+      "_budget_per_scene": 5,
+      "_num_scenes": 4000,
       "_slice": "test",
       "results": {
         "adaptive_nn": {
-          "avg_fixations": 5.0,
-          "duplicate_fixation_fraction": 0.0,
-          "pixel_fraction": 0.11328125,
-          "success_rate": 0.780448717948718,
-          "target_fixation_coverage": 0.6580128205128245,
-          "target_recall": 0.9509615384615382
+          "success_rate": 0.7615,
+          "target_recall": 0.9447000000000001
+        }
+      }
+    },
+    "visual_search_adaptive_budget": {
+      "_budget_per_scene": 2,
+      "_num_scenes": 4000,
+      "_slice": "test",
+      "results": {
+        "adaptive_nn": {
+          "success_rate": 0.76675,
+          "target_recall": 0.884075
         }
       }
     }
