@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening verification (CPU, no training): equivalence checks, threshold calibration, reference + variants + baselines + shortcuts through the new interactive evaluators; writes scoring/scores_{train,test}.json and hardening/summary.md"
+notes: "Hardening job 2 retry (CPU, threads pinned to 1): recalibrate value thresholds on 20k validation scenes, rescore reference, variants and baselines; regenerate scoring/scores_{train,test}.json and hardening/summary.md"
